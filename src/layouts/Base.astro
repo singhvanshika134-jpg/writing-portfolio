@@ -13,7 +13,7 @@ import { SITE } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
-  page: 'home' | 'article' | 'index' | '404';
+  page: 'home' | 'article' | 'index' | 'resume' | '404';
   jsonld?: Record<string, unknown>[];
   type?: 'website' | 'article';
 }
@@ -42,7 +42,7 @@ const og = new URL('/og.png', Astro.site).href;
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vanshika Singh — Writer. Fiction, scripts, reportage, essays, oral history." />
+    <meta property="og:image:alt" content="Vanshika Singh, writer. Fiction, scripts, reportage, essays and oral history." />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -73,7 +73,8 @@ const og = new URL('/og.png', Astro.site).href;
     <a class="skip" href="#main">Skip to content</a>
     <slot name="before" />
     <div class="cursor" aria-hidden="true" transition:persist="cursor">
-      <span class="cursor__dot"><span class="cursor__label">Read</span></span>
+      <span class="cursor__ring"><span class="cursor__label">Read<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11 11 3M5 3h6v6" /></svg></span></span>
+      <span class="cursor__dot"></span>
     </div>
     <slot />
     <div class="grain" aria-hidden="true"></div>

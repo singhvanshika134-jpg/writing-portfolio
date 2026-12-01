@@ -4,21 +4,24 @@ export type Work = CollectionEntry<'work'>;
 
 export const SITE = {
   name: 'Vanshika Singh',
-  title: 'Vanshika Singh — Writer',
+  title: 'Vanshika Singh · Writer',
   description:
-    'Vanshika Singh is a writer trained in creative writing for four years: short stories, scripts, journalism, criticism and oral history. Former intern, Bangalore Mirror.',
+    'Vanshika Singh is a creative writer based in Bengaluru. Short stories, play scripts, journalism, essays and oral history. Former intern at Bangalore Mirror.',
   email: 'singhvanshika134@gmail.com',
+  phone: '+91 92345 28859',
+  phoneHref: 'tel:+919234528859',
   linkedin: 'https://www.linkedin.com/in/vanshika134',
+  linkedinHandle: 'vanshika134',
   timezone: 'Asia/Kolkata',
 };
 
-/** Her bio, verbatim from the original portfolio. */
+/** Her bio, in her words (December 2026 revision). */
 export const BIO = {
   lead: 'I am a writer',
-  p1: 'with four years of formal training in Creative Writing, during which I developed my voice across both fiction and nonfiction. From short stories and play scripts to journalistic pieces and oral history, I have explored a variety of writing styles and formats.',
-  p2: 'My internship at Bangalore Mirror gave me valuable insight into professional journalism and writing for a wider audience. Having spent four years refining my craft, I look forward to applying my skills and perspective to professional writing opportunities.',
-  portfolio: 'This portfolio brings together a selection of my work across different genres and formats.',
-  available: 'Available for professional writing, journalism, editorial, and scriptwriting opportunities.',
+  p1: 'Through four years of formal training in Creative Writing, I have developed my voice across both fiction and non-fiction. From short stories and play scripts to journalistic pieces and oral history, I have explored a variety of writing styles and formats.',
+  p2: 'This portfolio brings together a selection of my work across different genres and formats, giving a sense of my writing, interests and approach to storytelling.',
+  note: ['Creative writer', 'Based in Bengaluru', 'Former intern, <em>Bangalore Mirror</em>'],
+  available: 'Available for professional writing, journalism, editorial and scriptwriting opportunities.',
 };
 
 export async function allWork() {

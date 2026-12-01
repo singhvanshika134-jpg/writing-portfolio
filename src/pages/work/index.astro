@@ -11,7 +11,7 @@ const groups = [...new Set(all.map((w) => w.data.section))].map((s) => ({
 let n = 0;
 ---
 
-<Base page="index" title="All work — Vanshika Singh" description={`The complete archive: ${all.length} pieces of fiction, scripts, reportage, criticism, personal essays and oral history by Vanshika Singh.`}>
+<Base page="index" title="All work · Vanshika Singh" description={`The complete archive: ${all.length} pieces of fiction, scripts, reportage, reviews, personal essays and oral history by Vanshika Singh.`}>
   <header class="abar mono">
     <a href="/#work"><span class="draw">← Selected work</span></a>
     <a href="/#top"><span class="draw">Vanshika Singh</span></a>
@@ -26,8 +26,8 @@ let n = 0;
             <li>
               <a class="index__row" href={`/work/${w.id}/`} data-cursor="read">
                 <span class="mono index__n">{pad(++n)}</span>
-                <span class="index__t" transition:name={`title-${w.id}`}><span class="draw">{w.data.title}</span></span>
-                <span class="mono index__m">{[w.data.type, w.data.publication, w.data.year].filter(Boolean).join(' · ')} — {w.data.readMinutes} min</span>
+                <span class="index__t" transition:name={`title-${w.id}`} data-morph><span class="draw">{w.data.title}</span></span>
+                <span class="mono index__m">{[w.data.type, w.data.publication, w.data.year].filter(Boolean).join(' · ')} · {w.data.readMinutes} min</span>
               </a>
             </li>
           ))}

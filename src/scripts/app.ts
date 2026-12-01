@@ -8,6 +8,7 @@ import Lenis from 'lenis';
 import { reduced, finePointer, root, q, store } from './motion';
 import { initHome } from './home';
 import { initArticle, initLost } from './article';
+import { initResume } from './resume';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -33,23 +34,31 @@ function initCursor() {
   const el = q('.cursor');
   if (!el || reduced() || !finePointer()) return;
   root().classList.add('has-cursor');
-  el.classList.remove('is-read');
+  el.classList.remove('is-read', 'is-link', 'is-down');
   if (cursorReady) return;
   cursorReady = true;
-  const xTo = gsap.quickTo(el, 'x', { duration: 0.16, ease: 'power3' });
-  const yTo = gsap.quickTo(el, 'y', { duration: 0.16, ease: 'power3' });
+  const dot = q('.cursor__dot', el)!;
+  const ring = q('.cursor__ring', el)!;
+  // the dot is the pointer; the ring follows with a little weight
+  const dx = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power3' });
+  const dy = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power3' });
+  const rx = gsap.quickTo(ring, 'x', { duration: 0.42, ease: 'power3' });
+  const ry = gsap.quickTo(ring, 'y', { duration: 0.42, ease: 'power3' });
   window.addEventListener(
     'pointermove',
     (e) => {
       if (e.pointerType !== 'mouse') return;
-      xTo(e.clientX);
-      yTo(e.clientY);
+      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
       el.classList.remove('is-hidden');
-      const t = (e.target as Element | null)?.closest?.('[data-cursor="read"]');
-      el.classList.toggle('is-read', !!t);
+      const t = e.target as Element | null;
+      const read = !!t?.closest?.('[data-cursor="read"]');
+      el.classList.toggle('is-read', read);
+      el.classList.toggle('is-link', !read && !!t?.closest?.('a, button, [role="button"], label, .portrait'));
     },
     { passive: true }
   );
+  window.addEventListener('pointerdown', () => el.classList.add('is-down'), { passive: true });
+  window.addEventListener('pointerup', () => el.classList.remove('is-down'), { passive: true });
   document.documentElement.addEventListener('mouseleave', () => el.classList.add('is-hidden'));
   window.addEventListener('blur', () => el.classList.add('is-hidden'));
 }
@@ -80,6 +89,7 @@ async function init() {
   if (page === 'home') await initHome(env);
   else if (page === 'article') initArticle(env);
   else if (page === '404') initLost(env);
+  else if (page === 'resume') initResume(env);
   else if (l) l.start();
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -96,6 +106,7 @@ function destroy() {
 }
 
 document.addEventListener('astro:page-load', () => { init(); });
+document.addEventListener('astro:before-preparation', () => { lenis?.stop(); });
 document.addEventListener('astro:before-swap', destroy);
 document.addEventListener('astro:after-swap', () => {
   lenis?.resize();

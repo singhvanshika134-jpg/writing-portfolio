@@ -42,7 +42,7 @@ const jsonld = {
 };
 ---
 
-<Base page="article" type="article" title={`${d.title.replace(/\s+/g, ' ')} — Vanshika Singh`} description={d.dek} jsonld={[jsonld]}>
+<Base page="article" type="article" title={`${d.title.replace(/\s+/g, ' ')} · Vanshika Singh`} description={d.dek} jsonld={[jsonld]}>
   <div class="progress" aria-hidden="true"></div>
   <header class="abar mono">
     <a href={backHref} data-back={w.id}><span class="draw">← {d.featured ? 'Back to work' : 'All work'}</span></a>
@@ -51,12 +51,12 @@ const jsonld = {
 
   <main id="main" class="article">
     <article>
-      <header class="ahead" transition:name={`card-${w.id}`}>
+      <header class="ahead">
         <div class="ahead__row mono">
-          <span>{featuredIndex ? <span class="ahead__idx">{pad(featuredIndex)} — </span> : null}{d.category} / {d.section}</span>
+          <span>{featuredIndex ? <span class="ahead__idx">{pad(featuredIndex)} · </span> : null}{d.category} / {d.section}</span>
           <span>{metaLine(w)} · {d.readMinutes} min read</span>
         </div>
-        <h1 class="display ahead__title" transition:name={`title-${w.id}`}>{d.title}</h1>
+        <h1 class="display ahead__title" transition:name={`title-${w.id}`} data-morph>{d.title}</h1>
         <p class="ahead__dek">{d.dek}</p>
         {d.byline && <p class="mono ahead__byline">{d.byline}</p>}
       </header>

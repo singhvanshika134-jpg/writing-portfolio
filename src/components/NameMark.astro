@@ -7,7 +7,7 @@ import name from '../generated/name.json';
 interface Props { variant: 'wide' | 'stacked' }
 const { variant } = Astro.props;
 const n = name[variant];
-const padX = Math.round(n.width * 0.024);
+const padX = Math.round(n.width * 0.04);
 const padT = 80;
 const padB = Math.round(n.cap * (variant === 'wide' ? 0.2 : 0.34));
 const vb = [-padX, -padT, n.width + padX * 2, n.height + padT + padB];

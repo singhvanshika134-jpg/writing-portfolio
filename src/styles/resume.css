@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Resume — paper, rules, a timeline that draws itself
+   ========================================================================== */
+.rz { padding: calc(var(--nav-h) + 7vh) var(--gutter) 0; }
+.rz svg { width: 1em; height: 1em; flex: none; }
+
+/* masthead */
+.rz-head { max-width: 1280px; margin: 0 auto; padding-bottom: clamp(56px, 10vh, 120px); border-bottom: 1px solid var(--ink); }
+.rz-kicker { color: var(--red-text); }
+.rz-name { margin-top: clamp(16px, 3vh, 28px); font-size: clamp(56px, 10.5vw, 188px); font-weight: 280; letter-spacing: -0.035em; line-height: 0.92; }
+.rz-dek { margin-top: clamp(20px, 4vh, 40px); max-width: 44ch; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.42; color: var(--ink-soft); font-style: italic; }
+.rz-dek em { font-style: normal; color: var(--ink); }
+.rz-contact { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(28px, 5vh, 48px); text-transform: none; letter-spacing: 0.02em; font-size: 13px; }
+.rz-contact a, .rz-contact span { display: inline-flex; align-items: center; gap: 10px; }
+.rz-contact svg { width: 16px; height: 16px; color: var(--red); }
+.rz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 5vh, 44px); }
+.rz-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+  transition: background-color var(--dur-s), color var(--dur-s), transform var(--dur-s) var(--ease-out);
+}
+.rz-btn svg { width: 15px; height: 15px; }
+.rz-btn:hover { background: var(--red); border-color: var(--red); }
+.rz-btn--ghost { background: transparent; color: var(--ink); }
+.rz-btn--ghost:hover { color: var(--paper); }
+
+/* sections */
+.rz-sec {
+  max-width: 1280px; margin: 0 auto; padding: clamp(72px, 13vh, 150px) 0 0;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+}
+.rz-sec--last { padding-bottom: clamp(80px, 14vh, 160px); }
+.rz-sec__head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: clamp(36px, 7vh, 72px); }
+.rz-num { color: var(--red-text); }
+.rz-title { font-size: clamp(40px, 5.6vw, 96px); font-weight: 300; letter-spacing: -0.03em; }
+
+.rz-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); color: var(--ink); flex: none; transition: background-color var(--dur-s), color var(--dur-s), border-color var(--dur-s); }
+.rz-ico svg { width: 19px; height: 19px; stroke-width: 1.6; }
+.rz-chip { display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.04em; }
+
+/* experience timeline */
+.rz-timeline { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.rz-when { grid-column: 1 / span 4; position: relative; }
+.rz-when__inner { position: sticky; top: calc(var(--nav-h) + 10vh); display: grid; gap: 6px; }
+.rz-when__month, .rz-when__year { display: grid; overflow: hidden; }
+.rz-when__month > span, .rz-when__year > span { grid-area: 1 / 1; }
+.rz-when__month { color: var(--red-text); height: 1.4em; }
+.rz-when__year { font-family: var(--f-display); font-weight: 250; font-size: clamp(80px, 11vw, 200px); line-height: 0.86; letter-spacing: -0.05em; height: 0.9em; font-variant-numeric: lining-nums; }
+html.js:not(.rm) .rz-when__month > span:not(:first-child), html.js:not(.rm) .rz-when__year > span:not(:first-child) { transform: translateY(110%); }
+
+.rz-rail { grid-column: 5 / span 8; list-style: none; position: relative; padding-left: clamp(36px, 4vw, 64px); }
+.rz-rail__line { position: absolute; left: 7px; top: 10px; bottom: 0; width: 1px; background: var(--rule); }
+.rz-rail__fill { position: absolute; inset: 0; background: var(--red); transform-origin: 50% 0; transform: scaleY(0); }
+html:not(.js) .rz-rail__fill, html.rm .rz-rail__fill { transform: none; }
+.rz-job { position: relative; padding-bottom: clamp(56px, 10vh, 110px); }
+.rz-job:last-child { padding-bottom: 0; }
+.rz-node {
+  position: absolute; left: calc(-1 * clamp(36px, 4vw, 64px)); top: 4px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--paper); border: 1.5px solid var(--ink-soft); transition: background-color 0.4s, border-color 0.4s, transform 0.5s var(--ease-overshoot);
+}
+.rz-job.is-on .rz-node { background: var(--red); border-color: var(--red); transform: scale(1.15); }
+.rz-job__top { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-soft); flex-wrap: wrap; }
+.rz-job__title { display: flex; gap: 18px; align-items: flex-start; margin-top: 18px; }
+.rz-role { font-size: clamp(28px, 3vw, 48px); font-weight: 360; line-height: 1.02; letter-spacing: -0.02em; }
+.rz-org { margin-top: 8px; font-size: clamp(18px, 1.4vw, 22px); color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.rz-org em { color: var(--ink); }
+.rz-kind { font-size: 11px; color: var(--ink-soft); }
+.rz-points { list-style: none; margin-top: 22px; display: grid; gap: 10px; max-width: 60ch; font-size: clamp(17px, 1.2vw, 19px); line-height: 1.5; }
+.rz-points li { position: relative; padding-left: 22px; }
+.rz-points li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 10px; height: 1px; background: var(--red); }
+.rz-with { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+.rz-with > .mono { color: var(--ink-soft); margin-right: 6px; }
+.rz-link { display: inline-block; margin-top: 22px; color: var(--ink); }
+.rz-job--hl .rz-ico { background: var(--red); border-color: var(--red); color: var(--paper); }
+
+/* education */
+.rz-edu { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.rz-school { border: 1px solid var(--rule); padding: clamp(22px, 2.6vw, 40px); display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.18); }
+.rz-school__art { color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 18px; margin-bottom: 22px; }
+.rz .rz-art { width: 100%; height: auto; max-height: 220px; }
+.rz-school__meta { display: flex; justify-content: space-between; color: var(--ink-soft); gap: 12px; flex-wrap: wrap; }
+.rz-school__degree { margin-top: 18px; font-size: clamp(26px, 2.5vw, 40px); font-weight: 360; line-height: 1.05; letter-spacing: -0.02em; }
+.rz-school__name { margin-top: 8px; font-size: clamp(18px, 1.4vw, 22px); }
+.rz-subjects { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.rz-score { margin-top: auto; padding-top: 28px; display: flex; align-items: baseline; gap: 6px; }
+.rz-score__n { font-size: clamp(64px, 6vw, 104px); font-weight: 260; line-height: 0.85; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; }
+.rz-score__pct { font-family: var(--f-display); font-size: clamp(28px, 2.4vw, 40px); font-weight: 300; color: var(--red); }
+.rz-score .mono { margin-left: 14px; color: var(--ink-soft); }
+
+/* skills */
+.rz-skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+.rz-skillgroup__h { color: var(--ink-soft); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.rz-skilllist { list-style: none; display: grid; }
+.rz-skill { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.35vw, 21px); }
+.rz-skill .rz-ico { width: 40px; height: 40px; }
+.rz-skill:hover .rz-ico, .rz-lead:hover .rz-ico { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* leadership */
+.rz-leadlist { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+.rz-lead { display: grid; grid-template-columns: 3ch 44px 1fr; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.35vw, 21px); line-height: 1.4; }
+.rz-lead__n { color: var(--red-text); }
+
+/* interests */
+.rz-interests { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); }
+.rz-interest { display: grid; justify-items: start; gap: 18px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.rz-interest__ico svg { width: clamp(34px, 3vw, 48px); height: clamp(34px, 3vw, 48px); stroke-width: 1.2; color: var(--ink); }
+.rz-interest:hover .rz-interest__ico svg { color: var(--red); }
+
+.rz-next { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+
+@media (max-width: 900px) {
+  .rz-when { display: none; }
+  .rz-rail { grid-column: 1 / -1; }
+  .rz-edu, .rz-leadlist { grid-template-columns: 1fr; }
+  .rz-skills { grid-template-columns: 1fr; row-gap: 48px; }
+  .rz-interests { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+}
+
+/* print: a clean, single-column CV */
+@media print {
+  @page { size: A4; margin: 14mm 14mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .grain, .cursor, .abar, .progress, .rz-actions, .rz-next, .rz-when, .skip, .rz-school__art, .rz-rail__line, .rz-node { display: none !important; }
+  .rz { padding: 0; }
+  .rz * { opacity: 1 !important; transform: none !important; visibility: visible !important; clip-path: none !important; }
+  .rz-head { padding-bottom: 10pt; }
+  .rz-name { font-size: 30pt; }
+  .rz-dek { font-size: 11pt; }
+  .rz-contact { font-size: 9pt; margin-top: 8pt; }
+  .rz-sec { padding-top: 14pt; break-inside: auto; }
+  .rz-sec__head { margin-bottom: 8pt; padding-bottom: 4pt; }
+  .rz-title { font-size: 15pt; }
+  .rz-rail { padding-left: 0; grid-column: 1 / -1; }
+  .rz-job { padding-bottom: 10pt; break-inside: avoid; }
+  .rz-role, .rz-school__degree { font-size: 13pt; }
+  .rz-ico { display: none; }
+  .rz-points { font-size: 10pt; margin-top: 4pt; gap: 2pt; }
+  .rz-skill, .rz-lead { padding: 4pt 0; font-size: 10pt; }
+  .rz-score__n { font-size: 22pt; }
+  .rz-interest { padding-top: 4pt; gap: 4pt; }
+  .rz-interest__ico svg { width: 16pt; height: 16pt; }
+  a { color: inherit; }
+}

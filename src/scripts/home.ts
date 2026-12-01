@@ -58,20 +58,27 @@ export async function initHome(env: Env) {
   lenis?.start();
 
   // In-page nav: land where each section actually "arrives"
+  const sectionY = (id: string) => {
+    if (id === 'about') return ScrollTrigger.getById('fall')?.end ?? null;
+    if (id === 'contact') return ScrollTrigger.getById('contact')?.end ?? null;
+    const target = document.getElementById(id);
+    return target ? target.getBoundingClientRect().top + window.scrollY : null;
+  };
+  const sectionHash = ['#about', '#work', '#contact'].includes(location.hash) ? location.hash.slice(1) : null;
+  if (sectionHash && !returnId) {
+    const y = sectionY(sectionHash);
+    if (y != null) { window.scrollTo(0, y); lenis?.scrollTo(y, { immediate: true, force: true }); }
+  }
   document.addEventListener(
     'click',
     (e) => {
       const a = (e.target as Element)?.closest?.('a[data-scroll]') as HTMLAnchorElement | null;
       if (!a) return;
       const id = a.hash.slice(1);
-      let y: number | null = null;
-      if (id === 'about') y = ScrollTrigger.getById('fall')?.end ?? null;
-      else if (id === 'contact') y = ScrollTrigger.getById('contact')?.end ?? null;
-      const target = document.getElementById(id);
-      if (y == null && target) y = target.getBoundingClientRect().top + window.scrollY;
+      const y = sectionY(id);
       if (y == null) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(y, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      if (lenis) lenis.scrollTo(y, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
       else window.scrollTo(0, y);
       history.replaceState(history.state, '', `#${id}`);
     },
@@ -187,7 +194,9 @@ function intro() {
   return tl;
 }
 
-/* ---------------------------------------------------------------- fall: zoom through the "I" */
+/* ---------------------------------------------------------------- fall: the ink rises */
+// A short pin. Dark ink floods up from the bottom edge with a soft, moving meniscus,
+// swallowing the name and the portrait; "I am a writer." surfaces in the dark.
 function fall(env: Env) {
   const fallEl = q('.fall');
   const hero = q('.hero');
@@ -196,74 +205,57 @@ function fall(env: Env) {
   if (!fallEl || !hero) return;
 
   if (reduced()) {
-    // Crossfade only
     if (lead) gsap.fromTo([label, lead], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'none', scrollTrigger: { trigger: lead, start: 'top 80%' } });
     return;
   }
 
-  let svg: SVGSVGElement | null = null;
-  let vb = [0, 0, 1, 1];
-  let ox = 0, oy = 0, k0 = 1, tx0 = 0, ty0 = 0, P = { x: 0, y: 0 }, W = 1, H = 1, sEnd = 60;
-
-  const measure = () => {
-    qa<SVGSVGElement>('svg.name').forEach((s) => s.setAttribute('viewBox', s.dataset.vb!));
-    svg = activeName();
-    if (!svg) return;
-    vb = svg.dataset.vb!.split(' ').map(Number);
-    ox = +svg.dataset.ox!;
-    oy = +svg.dataset.oy!;
-    const stem = +svg.dataset.stem!;
-    W = svg.clientWidth;
-    H = svg.clientHeight;
-    k0 = Math.min(W / vb[2], H / vb[3]);
-    tx0 = (W - vb[2] * k0) / 2;
-    ty0 = H - vb[3] * k0;
-    P = { x: tx0 + (ox - vb[0]) * k0, y: ty0 + (oy - vb[1]) * k0 };
-    // Scale until the stem is wider than the screen (and taller, accounting for serifs)
-    const sCover = Math.max((W * 1.05) / (stem * k0), (H * 1.1) / (1400 * 0.62 * k0));
-    sEnd = Math.max(60, sCover * 1.35);
-  };
-  const toCentre = gsap.parseEase('power2.inOut');
-  const setZoom = (t: number) => {
-    if (!svg) return;
-    const s = Math.pow(sEnd, t);
-    const c = toCentre(Math.min(1, t * 1.25));
-    const Qx = P.x + (W / 2 - P.x) * c;
-    const Qy = P.y + (H / 2 - P.y) * c;
-    const k = k0 * s;
-    const x = ox - (Qx - tx0) / k;
-    const y = oy - (Qy - ty0) / k;
-    svg.setAttribute('viewBox', `${x.toFixed(3)} ${y.toFixed(3)} ${(vb[2] / s).toFixed(3)} ${(vb[3] / s).toFixed(3)}`);
+  let W = window.innerWidth, H = window.innerHeight;
+  const measure = () => { W = hero.clientWidth; H = hero.clientHeight; };
+  const N = 32;
+  const ink = { p: 0 };
+  const drawInk = () => {
+    const p = ink.p;
+    if (p <= 0.0005) { hero.style.clipPath = ''; return; }
+    const level = H * (1 - p);
+    const amp = Math.min(70, H * 0.07) * Math.sin(Math.PI * Math.min(1, p * 1.1));
+    const pts = ['0px 0px', `${W}px 0px`];
+    for (let i = N; i >= 0; i--) {
+      const u = i / N;
+      const y = level
+        + amp * Math.sin(u * Math.PI * 2.2 + p * 7)
+        + amp * 0.35 * Math.sin(u * Math.PI * 6.4 - p * 11);
+      pts.push(`${(u * W).toFixed(1)}px ${Math.max(-amp * 2, y).toFixed(1)}px`);
+    }
+    hero.style.clipPath = `polygon(${pts.join(',')})`;
   };
 
-  const z = { t: 0 };
-  gsap.set([label, lead], { autoAlpha: 0 });
+  const split = lead ? SplitText.create(lead, { type: 'words', mask: 'words', aria: 'none' }) : null;
+  gsap.set(label, { autoAlpha: 0 });
+  if (split) gsap.set(split.words, { yPercent: 110 });
+
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       id: 'fall',
       trigger: fallEl,
       start: 'top top',
-      end: () => `+=${window.innerHeight * (isMobile() ? 1.7 : 2.5)}`,
+      end: () => `+=${window.innerHeight * (isMobile() ? 0.75 : 0.95)}`,
       pin: true,
-      scrub: true,
+      scrub: 0.4,
       invalidateOnRefresh: true,
-      onRefreshInit: () => svg?.setAttribute('viewBox', svg.dataset.vb!),
-      onRefresh: () => { measure(); setZoom(z.t); },
+      onRefresh: () => { measure(); drawInk(); },
     },
   });
   measure();
 
-  tl.to('.portrait', { yPercent: -28, autoAlpha: 0, duration: 0.15 }, 0)
-    .to(['.nav__links', '.nav__mail'], { opacity: 0.25, duration: 0.1 }, 0)
-    .to(z, { t: 1, duration: 0.75, onUpdate: () => setZoom(z.t) }, 0.15)
-    .to(hero, { autoAlpha: 0, duration: 0.01 }, 0.9)
-    .fromTo(label, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.9)
-    .fromTo(lead, { autoAlpha: 0, yPercent: 14 }, { autoAlpha: 1, yPercent: 0, duration: 0.1, ease: 'power2.out' }, 0.9)
-    .to(['.nav__links', '.nav__mail'], { opacity: 1, duration: 0.06 }, 0.92)
-    .to({}, { duration: 0.0001 }, 1);
+  tl.to('.portrait', { yPercent: -10, duration: 0.7 }, 0)
+    .to(ink, { p: 1.08, duration: 0.72, ease: 'power1.in', onUpdate: drawInk }, 0)
+    .to(hero, { autoAlpha: 0, duration: 0.01 }, 0.72)
+    .to(label, { autoAlpha: 1, duration: 0.1 }, 0.62);
+  if (split) tl.to(split.words, { yPercent: 0, duration: 0.28, stagger: 0.05, ease: 'power3.out' }, 0.6);
+  tl.to({}, { duration: 0.0001 }, 1);
 
-  env.onTeardown(() => qa<SVGSVGElement>('svg.name').forEach((s) => s.setAttribute('viewBox', s.dataset.vb!)));
+  env.onTeardown(() => { hero.style.clipPath = ''; });
 }
 
 /* ---------------------------------------------------------------- about: reading as you scroll */
@@ -291,6 +283,9 @@ function about() {
     if (img) gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   if (mark) gsap.fromTo(mark, { scaleY: 0 }, { scaleY: 1, duration: 2.2, ease: ease.inOut, scrollTrigger: { trigger: frame ?? mark, start: 'top 80%' } });
+
+  const note = q('[data-reveal]');
+  if (note) gsap.from(note.children, { autoAlpha: 0, y: 14, duration: dur.m, stagger: 0.08, ease: ease.out, scrollTrigger: { trigger: note, start: 'top 90%' } });
 
   counts.forEach((el) => {
     const n = +el.dataset.count!;

@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import * as icons from 'lucide-static';
+import '../styles/resume.css';
+import { SITE, pad } from '../lib/site';
+import { experience, education, skills, leadership, interests } from '../data/resume';
+
+const icon = (name: string) => ((icons as Record<string, string>)[name] ?? '').replace('<svg', '<svg aria-hidden="true" focusable="false"');
+const linkedinIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: 'Writer',
+  email: `mailto:${SITE.email}`,
+  telephone: SITE.phone,
+  url: Astro.site?.href,
+  sameAs: [SITE.linkedin],
+  homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
+  alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+  knowsAbout: skills.flatMap((s) => s.items.map((i) => i.label)),
+};
+---
+
+<Base page="resume" title="Resume · Vanshika Singh" description="Resume of Vanshika Singh: journalism intern at Bangalore Mirror, B.A. (Honours) Communicative English at Mount Carmel College, Bengaluru. Writing, editing, media and outreach." jsonld={[person]}>
+  <header class="abar mono">
+    <a href="/#top"><span class="draw">← Vanshika Singh</span></a>
+    <a href="/#work"><span class="draw">Selected work</span></a>
+  </header>
+
+  <main id="main" class="rz">
+    <!-- masthead -->
+    <header class="rz-head">
+      <p class="mono rz-kicker" data-rz-fade>Resume</p>
+      <h1 class="display rz-name" data-rz-lines>Vanshika Singh</h1>
+      <p class="rz-dek" data-rz-fade>Writer and journalist in Bengaluru. Reading for a B.A. (Honours) in Communicative English at Mount Carmel College; formerly a journalism intern at <em>Bangalore Mirror</em>.</p>
+      <ul class="rz-contact mono" data-rz-stagger>
+        <li><a href={`mailto:${SITE.email}`}><Fragment set:html={icon('Mail')} /><span class="draw">{SITE.email}</span></a></li>
+        <li><a href={SITE.phoneHref}><Fragment set:html={icon('Phone')} /><span class="draw">{SITE.phone}</span></a></li>
+        <li><span><Fragment set:html={icon('MapPin')} />Bengaluru, India</span></li>
+        <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><Fragment set:html={linkedinIcon} /><span class="draw">{SITE.linkedinHandle}</span></a></li>
+      </ul>
+      <div class="rz-actions" data-rz-fade>
+        <button class="rz-btn mono" type="button" data-print><Fragment set:html={icon('Download')} />Save as PDF</button>
+        <a class="rz-btn rz-btn--ghost mono" href="/work/">Read the work <Fragment set:html={icon('ArrowUpRight')} /></a>
+      </div>
+    </header>
+
+    <!-- experience -->
+    <section class="rz-sec" aria-labelledby="rz-exp">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">01</p>
+        <h2 class="display rz-title" id="rz-exp" data-rz-lines>Experience</h2>
+      </div>
+      <div class="rz-timeline">
+        <div class="rz-when" aria-hidden="true">
+          <div class="rz-when__inner">
+            <span class="mono rz-when__month">{experience.map((e, i) => <span data-i={i}>{e.month}</span>)}</span>
+            <span class="rz-when__year">{experience.map((e, i) => <span data-i={i}>{e.year}</span>)}</span>
+          </div>
+        </div>
+        <ol class="rz-rail" role="list">
+          <span class="rz-rail__line" aria-hidden="true"><span class="rz-rail__fill"></span></span>
+          {experience.map((e, i) => (
+            <li class:list={['rz-job', { 'rz-job--hl': e.highlight }]} data-i={i}>
+              <span class="rz-node" aria-hidden="true"></span>
+              <div class="rz-job__top mono">
+                <span>{e.period}</span>
+                <span>{e.place}</span>
+              </div>
+              <div class="rz-job__title">
+                <span class="rz-ico" set:html={icon(e.icon)} />
+                <div>
+                  <h3 class="display rz-role">{e.role}</h3>
+                  <p class="rz-org"><em>{e.org}</em><span class="mono rz-kind">{e.kind}</span></p>
+                </div>
+              </div>
+              <ul class="rz-points">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+              {e.with && (
+                <p class="rz-with"><span class="mono">Worked with</span>{e.with.map((b) => <span class="rz-chip">{b}</span>)}</p>
+              )}
+              {e.link && <a class="mono rz-link" href={e.link.href}><span class="draw">{e.link.label}</span> →</a>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- education -->
+    <section class="rz-sec" aria-labelledby="rz-edu">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">02</p>
+        <h2 class="display rz-title" id="rz-edu" data-rz-lines>Education</h2>
+      </div>
+      <div class="rz-edu">
+        {education.map((e) => (
+          <article class="rz-school" data-rz-card>
+            <div class="rz-school__art"><Art kind={e.art as 'college' | 'school'} /></div>
+            <p class="mono rz-school__meta"><span>{e.period}</span><span>{e.place}</span></p>
+            <h3 class="display rz-school__degree">{e.degree}</h3>
+            <p class="rz-school__name"><em>{e.school}</em></p>
+            {e.subjects && <ul class="rz-subjects">{e.subjects.map((s) => <li class="rz-chip">{s}</li>)}</ul>}
+            {e.score && (
+              <p class="rz-score"><span class="display rz-score__n" data-count={e.score}>{e.score}</span><span class="rz-score__pct">%</span><span class="mono">in Class XII</span></p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- skills -->
+    <section class="rz-sec" aria-labelledby="rz-skills">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">03</p>
+        <h2 class="display rz-title" id="rz-skills" data-rz-lines>Skills</h2>
+      </div>
+      <div class="rz-skills">
+        {skills.map((g) => (
+          <div class="rz-skillgroup">
+            <h3 class="mono rz-skillgroup__h">{g.group}</h3>
+            <ul class="rz-skilllist" data-rz-stagger>
+              {g.items.map((s) => (
+                <li class="rz-skill"><span class="rz-ico" set:html={icon(s.icon)} /><span>{s.label}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- leadership -->
+    <section class="rz-sec" aria-labelledby="rz-lead">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">04</p>
+        <h2 class="display rz-title" id="rz-lead" data-rz-lines>Leadership &amp; projects</h2>
+      </div>
+      <ol class="rz-leadlist" role="list" data-rz-stagger>
+        {leadership.map((l, i) => (
+          <li class="rz-lead">
+            <span class="mono rz-lead__n">{pad(i + 1)}</span>
+            <span class="rz-ico" set:html={icon(l.icon)} />
+            <span class="rz-lead__t" set:html={l.text} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- interests -->
+    <section class="rz-sec rz-sec--last" aria-labelledby="rz-int">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">05</p>
+        <h2 class="display rz-title" id="rz-int" data-rz-lines>Interests</h2>
+      </div>
+      <ul class="rz-interests" data-rz-stagger>
+        {interests.map((t) => (
+          <li class="rz-interest"><span class="rz-interest__ico" set:html={icon(t.icon)} /><span class="mono">{t.label}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <a class="next rz-next" href="/#contact">
+      <span class="next__row mono"><span>Get in touch</span><span>{SITE.email}</span></span>
+      <span class="display next__title"><span class="draw">Write to Vanshika</span></span>
+    </a>
+  </main>
+</Base>

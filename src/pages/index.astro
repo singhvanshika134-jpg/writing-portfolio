@@ -21,8 +21,8 @@ const aboutJpg = await getImage({ src: aboutSrc, width: 960, format: 'jpg', qual
 const aboutSizes = '(max-width: 900px) 80vw, 30vw';
 
 const genres = [
-  'Short Fiction', 'Screenplays', 'Stage Plays', 'Podcast Scripts', 'TV Pitches', 'Reportage',
-  'Profiles', 'Interviews', 'Criticism', 'Personal Essays', 'Oral History', '<i>Bangalore Mirror</i>',
+  'Short Fiction', 'Screenplays', 'Play Scripts', 'Podcast Scripts', 'Reportage',
+  'Profiles', 'Interviews', 'Personal Essays', 'Oral History', '<i>Bangalore Mirror</i>',
 ];
 const emailChars = [...SITE.email];
 const at = SITE.email.indexOf('@');
@@ -37,7 +37,9 @@ const person = {
   url: Astro.site?.href,
   image: new URL('/og.png', Astro.site).href,
   sameAs: [SITE.linkedin],
-  knowsAbout: ['Creative writing', 'Fiction', 'Screenwriting', 'Journalism', 'Oral history', 'Criticism'],
+  knowsAbout: ['Creative writing', 'Fiction', 'Screenwriting', 'Journalism', 'Oral history', 'Copy editing'],
+  homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Mount Carmel College Autonomous' },
 };
 const works = {
   '@context': 'https://schema.org',
@@ -72,6 +74,7 @@ const works = {
       <ul class="nav__links mono">
         <li><a href="#work" data-scroll><span class="draw">Work</span></a></li>
         <li><a href="#about" data-scroll><span class="draw">About</span></a></li>
+        <li><a href="/resume/"><span class="draw">Resume</span></a></li>
         <li><a href="#contact" data-scroll><span class="draw">Contact</span></a></li>
       </ul>
     </nav>
@@ -118,19 +121,7 @@ const works = {
     </div>
 
     <section class="about" aria-label="About Vanshika">
-      <div class="about__grid">
-        <p class="mono about__label"><span>(Bio)</span></p>
-        <div class="sr-only">
-          <p>{BIO.p1}</p>
-          <p>My internship at <em>Bangalore Mirror</em> gave me valuable insight into professional journalism and writing for a wider audience. Having spent four years refining my craft, I look forward to applying my skills and perspective to professional writing opportunities.</p>
-        </div>
-        <div class="about__bio" data-inkin aria-hidden="true">
-          <p>{BIO.p1}</p>
-          <p>My internship at <em>Bangalore Mirror</em> gave me valuable insight into professional journalism and writing for a wider audience. Having spent four years refining my craft, I look forward to applying my skills and perspective to professional writing opportunities.</p>
-        </div>
-      </div>
-
-      <div class="about__second">
+      <div class="about__layout">
         <figure class="about__photo">
           <span class="about__mark" aria-hidden="true"></span>
           <div class="about__photo-frame">
@@ -151,12 +142,23 @@ const works = {
             </picture>
           </div>
         </figure>
-        <div class="about__aside">
-          <p class="mono about__note">Four years of formal training in creative writing. Former intern, <em>Bangalore Mirror</em>. Based in Bengaluru.</p>
+
+        <div class="about__text">
+          <p class="mono about__label">(About)</p>
+          <div class="sr-only">
+            <p>{BIO.p1}</p>
+            <p>{BIO.p2}</p>
+          </div>
+          <div class="about__bio" data-inkin aria-hidden="true">
+            <p>{BIO.p1}</p>
+            <p>{BIO.p2}</p>
+          </div>
+          <ul class="mono about__note" data-reveal>
+            {BIO.note.map((n) => <li set:html={n} />)}
+          </ul>
           <ul class="stats" aria-label="In numbers">
             <li><span class="stats__n" data-count={all.length}>{all.length}</span><span class="mono stats__l">Pieces in this portfolio</span></li>
-            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, fiction to oral history</span></li>
-            <li><span class="stats__n" data-count="4">4</span><span class="mono stats__l">Years of formal training</span></li>
+            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, from fiction to oral history</span></li>
           </ul>
         </div>
       </div>
@@ -177,7 +179,7 @@ const works = {
       <div class="work__head">
         <h2 class="display work__title" id="work-title">Selected work<sup>({pad(featured.length)})</sup></h2>
         <div class="work__intro">
-          <p>{BIO.portfolio}</p>
+          <p>Short fiction, scripts, reportage, essays and an oral history. Six to begin with.</p>
           {all.length > 6 && <a class="mono" href="/work/"><span class="draw">All work ({all.length}) →</span></a>}
         </div>
       </div>
@@ -185,7 +187,7 @@ const works = {
       <ol class="stack" role="list">
         {featured.map((w, i) => (
           <li class="stack__item" style={`--i:${i}`} id={`w-${w.id}`}>
-            <a class="page" href={`/work/${w.id}/`} data-cursor="read" data-card={w.id} transition:name={`card-${w.id}`}>
+            <a class="page" href={`/work/${w.id}/`} data-cursor="read" data-card={w.id}>
               <span class="page__sweep" aria-hidden="true"></span>
               <span class="page__index" aria-hidden="true">{pad(i + 1)}</span>
               <span class="page__meta mono">
@@ -193,7 +195,7 @@ const works = {
                 <span>{metaLine(w)}</span>
               </span>
               <span class="page__body">
-                <span class="display page__title" transition:name={`title-${w.id}`}><span class="draw">{w.data.title}</span></span>
+                <span class="display page__title" transition:name={`title-${w.id}`} data-morph><span class="draw">{w.data.title}</span></span>
                 <span class="page__first">“{w.data.firstLine.replace(/^[“"]|[”"]$/g, '')}”</span>
               </span>
               <span class="page__foot mono">
@@ -210,7 +212,7 @@ const works = {
           <section class="contact" aria-labelledby="contact-title">
             <div class="contact__top mono">
               <h2 id="contact-title">Contact</h2>
-              <p>Bengaluru, India — <time class="clock" data-clock>--:--:--</time> IST</p>
+              <p>Bengaluru, India · <time class="clock" data-clock>--:--:--</time> IST</p>
             </div>
             <div class="contact__mid">
               <p class="contact__avail">{BIO.available}</p>
@@ -225,6 +227,7 @@ const works = {
               <ul class="socials mono" aria-label="Elsewhere">
                 <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><span class="draw">LinkedIn</span> ↗</a></li>
                 <li><a href={`mailto:${SITE.email}`}><span class="draw">Write an email</span> ↗</a></li>
+                <li><a href="/resume/"><span class="draw">Resume</span> →</a></li>
                 <li><a href="/work/"><span class="draw">The full archive</span> →</a></li>
               </ul>
               <svg class="signature" viewBox={signature.viewBox} role="img" aria-label="Signed, Vanshika Singh">

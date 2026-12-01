@@ -34,16 +34,16 @@ if (fs.existsSync(SRC)) {
     'the-girlfriend': { type: 'Flash Fiction' },
     'the-lit-laughs': { type: 'Podcast Script', year: 2025 },
     'the-wait': { type: 'Screenplay' },
-    'blink-thrice': { type: 'Stage Play' },
+    'blink-thrice': { type: 'Play Script' },
     'back-in-my-days': { type: 'TV Pitch' },
     doombox: { type: 'Ad Brief' },
-    'alta-vista-23': { type: 'Campus Report', year: 2023 },
-    'ire-questa-23': { type: 'Campus Report', year: 2023 },
-    'infiniti-insects': { type: 'Profile', year: 2023 },
+    'alta-vista-23': { type: 'Campus Report', year: 2023, publication: 'College magazine' },
+    'ire-questa-23': { type: 'Campus Report', year: 2023, publication: 'College magazine' },
+    'infiniti-insects': { type: 'Profile', year: 2023, publication: 'College magazine' },
     'farmers-government-future': { type: 'Interview' },
     'indias-comedy-revolution': { type: 'Feature' },
     'doddakallasandra-roads': { type: 'News Report', publication: 'Bangalore Mirror' },
-    'imtiaz-ali-directing-style': { type: 'Film Criticism' },
+    'imtiaz-ali-directing-style': { type: 'Film Review' },
     'looking-at-the-wall': { type: 'Book Review', year: 2025 },
     'culture-industry-digital-media': { type: 'Essay' },
     'movies-memories-maggi': { type: 'Personal Essay' },
@@ -105,8 +105,8 @@ if (fs.existsSync(SRC)) {
 
 /* ------------------------------------------------------------------ 2. name paths */
 const NAME = 'VANSHIKA SINGH';
-const FINAL = { wght: 560, opsz: 144, SOFT: 30, WONK: 0 };
-const LIGHT = { wght: 300, opsz: 144, SOFT: 30, WONK: 0 };
+const FINAL = { wght: 330, opsz: 144, SOFT: 40, WONK: 0 };
+const LIGHT = { wght: 140, opsz: 144, SOFT: 40, WONK: 0 };
 const vf = fontkit.openSync(r('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2'));
 const fFinal = vf.getVariation(FINAL);
 const fLight = vf.getVariation(LIGHT);
