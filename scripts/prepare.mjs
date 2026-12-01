@@ -39,7 +39,7 @@ if (fs.existsSync(SRC)) {
     doombox: { type: 'Ad Brief' },
     'alta-vista-23': { type: 'Campus Report', year: 2023, publication: 'College magazine' },
     'ire-questa-23': { type: 'Campus Report', year: 2023, publication: 'College magazine' },
-    'infiniti-insects': { type: 'Profile', year: 2023, publication: 'College magazine' },
+    'infiniti-insects': { type: 'Profile' },
     'farmers-government-future': { type: 'Interview' },
     'indias-comedy-revolution': { type: 'Feature' },
     'doddakallasandra-roads': { type: 'News Report', publication: 'Bangalore Mirror' },
