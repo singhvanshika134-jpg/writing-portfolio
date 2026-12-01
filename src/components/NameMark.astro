@@ -1,0 +1,59 @@
+---
+// "VANSHIKA SINGH" as a paper sheet with the letters cut out of it.
+// Through the letters you see whatever sits beneath (the dark About page).
+// Paths come from scripts/prepare.mjs (Fraunces, measured at build time).
+import name from '../generated/name.json';
+
+interface Props { variant: 'wide' | 'stacked' }
+const { variant } = Astro.props;
+const n = name[variant];
+const padX = Math.round(n.width * 0.024);
+const padT = 80;
+const padB = Math.round(n.cap * (variant === 'wide' ? 0.2 : 0.34));
+const vb = [-padX, -padT, n.width + padX * 2, n.height + padT + padB];
+const id = `nm-${variant}`;
+const lines = [...new Set(n.letters.map((l) => l.line))];
+const BIG = 400000;
+---
+
+<svg
+  class={`name name--${variant}`}
+  viewBox={vb.join(' ')}
+  preserveAspectRatio="xMidYMax meet"
+  aria-hidden="true"
+  focusable="false"
+  data-vb={vb.join(' ')}
+  data-ox={n.origin.x}
+  data-oy={n.origin.y}
+  data-stem={n.stemWidth}
+>
+  <defs>
+    {
+      lines.map((li) => {
+        const base = n.letters.find((l) => l.line === li)!.baseline;
+        return (
+          <clipPath id={`${id}-c${li}`} clipPathUnits="userSpaceOnUse">
+            <rect x={-BIG} y={-BIG} width={BIG * 2} height={BIG + base + 40} />
+          </clipPath>
+        );
+      })
+    }
+    <mask id={id} maskUnits="userSpaceOnUse" x={-BIG} y={-BIG} width={BIG * 2} height={BIG * 2}>
+      <rect x={-BIG} y={-BIG} width={BIG * 2} height={BIG * 2} fill="#fff" />
+      <g class="name__letters" fill="#000">
+        {
+          lines.map((li) => (
+            <g class="name__line" data-clip={`url(#${id}-c${li})`}>
+              {n.letters
+                .filter((l) => l.line === li)
+                .map((l) => (
+                  <path class="name__l" d={l.d} data-light={l.dLight} data-cap={n.cap} />
+                ))}
+            </g>
+          ))
+        }
+      </g>
+    </mask>
+  </defs>
+  <rect x={-BIG} y={-BIG} width={BIG * 2} height={BIG * 2} style="fill: var(--paper)" mask={`url(#${id})`} />
+</svg>

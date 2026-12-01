@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, readingOrder, metaLine, pad, type Work } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const order = await readingOrder();
+  return order.map((w, i) => ({
+    params: { slug: w.id },
+    props: { w, next: order[(i + 1) % order.length], index: i + 1, featuredIndex: w.data.featured ? w.data.featuredOrder + 1 : null },
+  }));
+}
+
+interface Props { w: Work; next: Work; index: number; featuredIndex: number | null }
+const { w, next, featuredIndex } = Astro.props;
+const d = w.data;
+
+// Mark blocks that need special typesetting
+const scriptForms = ['Screenplay', 'Stage Play', 'Podcast Script', 'TV Pitch', 'Ad Brief', 'Oral History'];
+const dropIdx = scriptForms.includes(d.type) ? -1 : d.body.findIndex((b) => b.type === 'p' && (b.text ?? '').length > 120 && /^[A-Za-z]/.test(b.text ?? ''));
+const blocks = d.body.map((b, i, arr) => {
+  const prev = arr[i - 1];
+  const dialogue = b.type === 'p' && prev?.type === 'cue';
+  const hang = b.type === 'p' && /^[“"‘']/.test(b.text ?? '');
+  return { ...b, dialogue, hang, drop: i === dropIdx };
+});
+
+const backHref = d.featured ? `/#w-${w.id}` : '/work/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  headline: d.title,
+  description: d.dek,
+  genre: d.type,
+  inLanguage: 'en-IN',
+  wordCount: d.words,
+  timeRequired: `PT${d.readMinutes}M`,
+  url: new URL(`/work/${w.id}/`, Astro.site).href,
+  author: { '@type': 'Person', name: SITE.name, url: Astro.site?.href },
+  ...(d.year ? { datePublished: String(d.year) } : {}),
+  ...(d.publication ? { publisher: { '@type': 'Organization', name: d.publication } } : {}),
+};
+---
+
+<Base page="article" type="article" title={`${d.title.replace(/\s+/g, ' ')} — Vanshika Singh`} description={d.dek} jsonld={[jsonld]}>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="abar mono">
+    <a href={backHref} data-back={w.id}><span class="draw">← {d.featured ? 'Back to work' : 'All work'}</span></a>
+    <a href="/#top"><span class="draw">Vanshika Singh</span></a>
+  </header>
+
+  <main id="main" class="article">
+    <article>
+      <header class="ahead" transition:name={`card-${w.id}`}>
+        <div class="ahead__row mono">
+          <span>{featuredIndex ? <span class="ahead__idx">{pad(featuredIndex)} — </span> : null}{d.category} / {d.section}</span>
+          <span>{metaLine(w)} · {d.readMinutes} min read</span>
+        </div>
+        <h1 class="display ahead__title" transition:name={`title-${w.id}`}>{d.title}</h1>
+        <p class="ahead__dek">{d.dek}</p>
+        {d.byline && <p class="mono ahead__byline">{d.byline}</p>}
+      </header>
+
+      <div class="prose" data-prose>
+        {
+          blocks.map((b) => {
+            switch (b.type) {
+              case 'p':
+                return <p class:list={[{ dialogue: b.dialogue, hang: b.hang, dropcap: b.drop }]}>{b.text}</p>;
+              case 'scene':
+                return <p class="scene">{b.text}</p>;
+              case 'cue':
+                return <p class="cue">{b.text}</p>;
+              case 'direction':
+                return <p class="direction">{b.text}</p>;
+              case 'h3':
+                return <h2 class="h3">{b.text}</h2>;
+              case 'blockquote':
+                return <blockquote data-pull>{b.text}</blockquote>;
+              case 'ul':
+                return <ul>{(b.items as string[]).map((t) => <li>{t}</li>)}</ul>;
+              case 'ol':
+                return <ol>{(b.items as string[]).map((t) => <li>{t}</li>)}</ol>;
+              case 'qa':
+                return (
+                  <p class:list={['qa', { 'qa--vs': b.speaker === 'VS' }]}>
+                    <span class="qa__s" aria-label={b.speaker === 'VS' ? 'Vanshika:' : 'Krishna Prasad:'}>{b.speaker}</span>
+                    <span>{b.text}</span>
+                  </p>
+                );
+              case 'links':
+                return (
+                  <>
+                    <span class="label">Sources</span>
+                    <ul class="sources">
+                      {(b.items as { label: string; url: string }[]).map((l) => (
+                        <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+                      ))}
+                    </ul>
+                  </>
+                );
+            }
+          })
+        }
+        {d.externalUrl && d.publication && (
+          <p><a href={d.externalUrl} target="_blank" rel="noopener noreferrer">Read at {d.publication} ↗</a></p>
+        )}
+      </div>
+
+      <a class="next" href={`/work/${next.id}/`} data-cursor="read">
+        <span class="next__row mono"><span>Next piece</span><span>{metaLine(next)} · {next.data.readMinutes} min</span></span>
+        <span class="display next__title"><span class="draw">{next.data.title}</span></span>
+      </a>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .prose .h3 { font-family: var(--f-display); font-weight: 420; font-size: 1.3em; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2em; }
+</style>

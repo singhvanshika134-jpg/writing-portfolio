@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  page: 'home' | 'article' | 'index' | '404';
+  jsonld?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+}
+const { title = SITE.title, description = SITE.description, page, jsonld = [], type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en-IN" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#efe9de" />
+    <meta name="author" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vanshika Singh — Writer. Fiction, scripts, reportage, essays, oral history." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        function flags(first) {
+          d.classList.add('js');
+          var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (rm) d.classList.add('rm');
+          var seen = false;
+          try { seen = !!sessionStorage.getItem('vs-seen'); } catch (e) {}
+          if (seen) d.classList.add('seen');
+          // The intro only plays on a fresh arrival at the top of the home page
+          if (first && !rm && d.dataset.page === 'home' && !location.hash && (window.scrollY || 0) < 4) d.classList.add('intro');
+        }
+        flags(true);
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        document.addEventListener('astro:after-swap', function () { flags(false); });
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="before" />
+    <div class="cursor" aria-hidden="true" transition:persist="cursor">
+      <span class="cursor__dot"><span class="cursor__label">Read</span></span>
+    </div>
+    <slot />
+    <div class="grain" aria-hidden="true"></div>
+    <Analytics />
+    <SpeedInsights />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>
