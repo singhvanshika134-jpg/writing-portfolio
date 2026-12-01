@@ -4,3 +4,6 @@ dist
 .vercel
 _source
 .env*
+
+.vercel
+.env*
