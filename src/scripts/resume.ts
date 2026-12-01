@@ -14,7 +14,7 @@ export function initResume(env: Env) {
     // masthead
     const name = q('.rz-name');
     if (name) {
-      const s = SplitText.create(name, { type: 'chars', mask: 'chars', aria: 'auto' });
+      const s = SplitText.create(name, { type: 'chars', charsClass: 'ch', mask: 'chars', aria: 'auto' });
       gsap.from(s.chars, { yPercent: 110, duration: 1.2, ease: ease.out, stagger: 0.035, delay: 0.15 });
     }
     gsap.from('[data-rz-fade]', { autoAlpha: 0, y: 18, duration: dur.l, ease: ease.out, stagger: 0.12, delay: 0.5 });
@@ -24,7 +24,7 @@ export function initResume(env: Env) {
     qa('.rz-sec').forEach((sec) => {
       const t = q('.rz-title', sec);
       if (t) {
-        const s = SplitText.create(t, { type: 'lines', mask: 'lines', aria: 'auto' });
+        const s = SplitText.create(t, { type: 'lines', linesClass: 'ln', mask: 'lines', aria: 'auto' });
         gsap.from(s.lines, { yPercent: 105, duration: 1.1, ease: ease.out, scrollTrigger: { trigger: sec, start: 'top 82%' } });
       }
     });
@@ -38,37 +38,57 @@ export function initResume(env: Env) {
         scrollTrigger: { trigger: '.rz-rail', start: 'top 62%', end: 'bottom 62%', scrub: 0.3 },
       });
     }
+    // The big date: one source of truth (scroll position), so fast scrolls, reversals
+    // and jumps can never leave two dates showing or the wrong one parked.
     const months = qa('.rz-when__month > span');
     const years = qa('.rz-when__year > span');
+    const sets = [months, years];
     let current = 0;
-    const roll = (to: number) => {
+    sets.forEach((set) => set.forEach((el, i) => gsap.set(el, { y: 0, yPercent: i === 0 ? 0 : 110, visibility: 'visible' })));
+    const show = (to: number) => {
       if (to === current) return;
       const dir = to > current ? 1 : -1;
-      [months, years].forEach((set) => {
-        gsap.to(set[current], { yPercent: -110 * dir, duration: 0.7, ease: ease.out, overwrite: true });
-        gsap.fromTo(set[to], { yPercent: 110 * dir }, { yPercent: 0, duration: 0.7, ease: ease.out, overwrite: true });
-      });
+      const from = current;
       current = to;
+      sets.forEach((set) => {
+        set.forEach((el, i) => {
+          if (i === to) gsap.fromTo(el, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.65, ease: ease.out, overwrite: true });
+          else if (i === from) gsap.to(el, { yPercent: -110 * dir, duration: 0.65, ease: ease.out, overwrite: true });
+          else gsap.set(el, { yPercent: 110, overwrite: true });
+        });
+      });
     };
-    jobs.forEach((job, i) => {
+    const activeJob = () => {
+      const line = window.innerHeight * 0.62;
+      let idx = 0;
+      jobs.forEach((job, i) => { if (job.getBoundingClientRect().top <= line) idx = i; });
+      return idx;
+    };
+    if (timeline) {
+      ScrollTrigger.create({
+        trigger: timeline, start: 'top bottom', end: 'bottom top',
+        onUpdate: () => {
+          const idx = activeJob();
+          show(idx);
+          jobs.forEach((job, i) => job.classList.toggle('is-on', job.getBoundingClientRect().top <= window.innerHeight * 0.62 && i <= idx));
+        },
+        onRefresh: () => show(activeJob()),
+      });
+    }
+    jobs.forEach((job) => {
       gsap.from(job.children, {
         autoAlpha: 0, y: 36, duration: dur.l, ease: ease.out, stagger: 0.07,
         scrollTrigger: { trigger: job, start: 'top 80%' },
-      });
-      ScrollTrigger.create({
-        trigger: job, start: 'top 62%', end: 'bottom 62%',
-        onToggle: (self) => { job.classList.toggle('is-on', self.isActive || self.progress === 1); if (self.isActive) roll(i); },
-        onLeave: () => job.classList.add('is-on'),
-        onLeaveBack: () => job.classList.remove('is-on'),
       });
     });
 
     // education: cards rise, illustrations draw themselves, the score counts in
     qa('[data-rz-card]').forEach((card) => {
       gsap.from(card, { autoAlpha: 0, y: 48, duration: dur.l, ease: ease.out, scrollTrigger: { trigger: card, start: 'top 85%' } });
-      const paths = qa<SVGPathElement>('.rz-art path', card);
-      gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.to(paths, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.04, scrollTrigger: { trigger: card, start: 'top 80%' } });
+      const frame = q('.rz-school__frame', card);
+      const img = frame?.querySelector('img');
+      if (frame) gsap.fromTo(frame, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: ease.inOut, scrollTrigger: { trigger: card, start: 'top 80%' } });
+      if (img) gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     qa('[data-count]').forEach((el) => {
       const o = { v: 0 };

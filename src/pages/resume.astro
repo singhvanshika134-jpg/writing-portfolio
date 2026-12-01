@@ -1,11 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
+import { getImage } from 'astro:assets';
+import collegeImg from '../assets/college.jpg';
+import schoolImg from '../assets/school.jpg';
 import * as icons from 'lucide-static';
 import '../styles/resume.css';
 import { SITE, pad } from '../lib/site';
 import { experience, education, skills, leadership, interests } from '../data/resume';
 
+const photos: Record<string, { src: typeof collegeImg; alt: string; pos: string; credit: string; href: string }> = {
+  college: { src: collegeImg, alt: 'The east entrance of Mount Carmel College Autonomous on Palace Road, Bengaluru: a stone arch with the college name in Kannada and English above mustard-yellow gates.', pos: '50% 38%', credit: 'Photo: Blue.painting, CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Mount_Carmel_College_Bangalore_entrance_East_side_pictured_April_2024.jpg' },
+  school: { src: schoolImg, alt: 'The senior wing of Jawahar Vidya Mandir, Shyamali, Ranchi: a terracotta-pink building with tiled sunshades beside a fenced fountain sculpture.', pos: '60% 50%', credit: 'Photo: akhigraphy, CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:JVM_Shyamali_Senior_Wing.jpg' },
+};
+const imgs = Object.fromEntries(await Promise.all(Object.entries(photos).map(async ([k, v]) => [k, {
+  avif: await getImage({ src: v.src, widths: [480, 800, 1200], format: 'avif', quality: 60 }),
+  jpg: await getImage({ src: v.src, width: 900, format: 'jpg', quality: 76 }),
+}])));
 const icon = (name: string) => ((icons as Record<string, string>)[name] ?? '').replace('<svg', '<svg aria-hidden="true" focusable="false"');
 const linkedinIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>';
 
@@ -15,7 +25,6 @@ const person = {
   name: SITE.name,
   jobTitle: 'Writer',
   email: `mailto:${SITE.email}`,
-  telephone: SITE.phone,
   url: Astro.site?.href,
   sameAs: [SITE.linkedin],
   homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
@@ -35,15 +44,13 @@ const person = {
     <header class="rz-head">
       <p class="mono rz-kicker" data-rz-fade>Resume</p>
       <h1 class="display rz-name" data-rz-lines>Vanshika Singh</h1>
-      <p class="rz-dek" data-rz-fade>Writer and journalist in Bengaluru. Reading for a B.A. (Honours) in Communicative English at Mount Carmel College; formerly a journalism intern at <em>Bangalore Mirror</em>.</p>
       <ul class="rz-contact mono" data-rz-stagger>
         <li><a href={`mailto:${SITE.email}`}><Fragment set:html={icon('Mail')} /><span class="draw">{SITE.email}</span></a></li>
-        <li><a href={SITE.phoneHref}><Fragment set:html={icon('Phone')} /><span class="draw">{SITE.phone}</span></a></li>
         <li><span><Fragment set:html={icon('MapPin')} />Bengaluru, India</span></li>
         <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><Fragment set:html={linkedinIcon} /><span class="draw">{SITE.linkedinHandle}</span></a></li>
       </ul>
       <div class="rz-actions" data-rz-fade>
-        <button class="rz-btn mono" type="button" data-print><Fragment set:html={icon('Download')} />Save as PDF</button>
+        <a class="rz-btn mono" href="/Vanshika-Singh-Resume.pdf" download="Vanshika-Singh-Resume.pdf" data-astro-reload><Fragment set:html={icon('Download')} />Download PDF</a>
         <a class="rz-btn rz-btn--ghost mono" href="/work/">Read the work <Fragment set:html={icon('ArrowUpRight')} /></a>
       </div>
     </header>
@@ -99,7 +106,15 @@ const person = {
       <div class="rz-edu">
         {education.map((e) => (
           <article class="rz-school" data-rz-card>
-            <div class="rz-school__art"><Art kind={e.art as 'college' | 'school'} /></div>
+            <figure class="rz-school__photo">
+              <div class="rz-school__frame">
+                <picture>
+                  <source type="image/avif" srcset={imgs[e.art].avif.srcSet.attribute} sizes="(max-width: 900px) 92vw, 40vw" />
+                  <img src={imgs[e.art].jpg.src} alt={photos[e.art].alt} width="900" height="600" loading="lazy" decoding="async" style={`object-position:${photos[e.art].pos}`} />
+                </picture>
+              </div>
+              <figcaption class="mono rz-credit"><a href={photos[e.art].href} target="_blank" rel="noopener noreferrer">{photos[e.art].credit}</a></figcaption>
+            </figure>
             <p class="mono rz-school__meta"><span>{e.period}</span><span>{e.place}</span></p>
             <h3 class="display rz-school__degree">{e.degree}</h3>
             <p class="rz-school__name"><em>{e.school}</em></p>

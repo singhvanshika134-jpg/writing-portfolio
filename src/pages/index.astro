@@ -121,7 +121,19 @@ const works = {
     </div>
 
     <section class="about" aria-label="About Vanshika">
-      <div class="about__layout">
+      <div class="about__grid">
+        <p class="mono about__label"><span>(About)</span></p>
+        <div class="sr-only">
+          <p>{BIO.p1}</p>
+          <p>{BIO.p2}</p>
+        </div>
+        <div class="about__bio" data-inkin aria-hidden="true">
+          <p>{BIO.p1}</p>
+          <p>{BIO.p2}</p>
+        </div>
+      </div>
+
+      <div class="about__second">
         <figure class="about__photo">
           <span class="about__mark" aria-hidden="true"></span>
           <div class="about__photo-frame">
@@ -142,23 +154,11 @@ const works = {
             </picture>
           </div>
         </figure>
-
-        <div class="about__text">
-          <p class="mono about__label">(About)</p>
-          <div class="sr-only">
-            <p>{BIO.p1}</p>
-            <p>{BIO.p2}</p>
-          </div>
-          <div class="about__bio" data-inkin aria-hidden="true">
-            <p>{BIO.p1}</p>
-            <p>{BIO.p2}</p>
-          </div>
-          <ul class="mono about__note" data-reveal>
-            {BIO.note.map((n) => <li set:html={n} />)}
-          </ul>
+        <div class="about__aside">
+          <p class="mono about__note" data-reveal><span>Creative writer.</span> <span>Based in Bengaluru.</span> <span>Former intern, <em>Bangalore Mirror</em>.</span></p>
           <ul class="stats" aria-label="In numbers">
             <li><span class="stats__n" data-count={all.length}>{all.length}</span><span class="mono stats__l">Pieces in this portfolio</span></li>
-            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, from fiction to oral history</span></li>
+            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, fiction to oral history</span></li>
           </ul>
         </div>
       </div>

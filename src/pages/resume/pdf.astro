@@ -1,0 +1,110 @@
+---
+// One-page A4 CV, printed to /Vanshika-Singh-Resume.pdf by scripts/make-pdf.mjs.
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../../styles/pdf.css';
+import { SITE, featuredWork } from '../../lib/site';
+import { experience, education, skills, leadership, interests } from '../../data/resume';
+import signature from '../../generated/signature.json';
+
+const writing = (await featuredWork()).slice(0, 5);
+const site = 'vanshika-singh.vercel.app';
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Vanshika Singh · Resume</title>
+  </head>
+  <body>
+    <main class="cv">
+      <header class="cv-head">
+        <div>
+          <p class="cv-kicker"><span class="cv-dot"></span>Writer · Journalist · Bengaluru</p>
+          <h1 class="cv-name">Vanshika Singh</h1>
+        </div>
+        <ul class="cv-contact">
+          <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><span>LinkedIn</span><a href={SITE.linkedin}>linkedin.com/in/{SITE.linkedinHandle}</a></li>
+          <li><span>Portfolio</span><a href={`https://${site}`}>{site}</a></li>
+          <li><span>Based in</span>Bengaluru, India</li>
+        </ul>
+      </header>
+
+      <div class="cv-cols">
+        <div class="cv-main">
+          <section>
+            <h2 class="cv-h"><span>01</span>Experience</h2>
+            <ol class="cv-jobs">
+              {experience.map((e) => (
+                <li class:list={['cv-job', { hl: e.highlight }]}>
+                  <div class="cv-job__head">
+                    <h3>{e.role}{e.kind === 'Freelance' && <span class="cv-tag">Freelance</span>}</h3>
+                    <p class="cv-date">{e.period}</p>
+                  </div>
+                  <p class="cv-org"><em>{e.org}</em>{e.kind !== 'Freelance' && <span> · {e.kind}</span>}</p>
+                  <ul class="cv-pts">{e.points.map((p) => <li>{p}</li>)}</ul>
+                  {e.with && <p class="cv-with">Worked with {e.with.join(', ')}.</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section>
+            <h2 class="cv-h"><span>02</span>Leadership &amp; projects</h2>
+            <ul class="cv-lead">{leadership.map((l) => <li set:html={l.text} />)}</ul>
+          </section>
+        </div>
+
+        <aside class="cv-side">
+          <section>
+            <h2 class="cv-h"><span>03</span>Education</h2>
+            {education.map((e) => (
+              <div class="cv-edu">
+                <p class="cv-date">{e.period} · {e.place.split(',')[0]}</p>
+                <h3>{e.degree}</h3>
+                <p class="cv-org"><em>{e.school}</em>{e.score && <span> · {e.score}%</span>}</p>
+                {e.subjects && <p class="cv-subj">{e.subjects.join(' · ')}</p>}
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2 class="cv-h"><span>04</span>Skills</h2>
+            {skills.map((g) => (
+              <div class="cv-skill">
+                <h3>{g.group}</h3>
+                <p>{g.items.map((i) => i.label).join(' · ')}</p>
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2 class="cv-h"><span>05</span>Selected writing</h2>
+            <ul class="cv-writing">
+              {writing.map((w) => (
+                <li><a href={`https://${site}/work/${w.id}/`}>{w.data.title}</a><span>{[w.data.type, w.data.publication].filter(Boolean).join(' · ')}</span></li>
+              ))}
+            </ul>
+            <p class="cv-more">21 pieces at {site}</p>
+          </section>
+
+          <section>
+            <h2 class="cv-h"><span>06</span>Interests</h2>
+            <p class="cv-int">{interests.map((i) => i.label).join(' · ')}</p>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="cv-foot">
+        <p>Fiction, scripts, reportage, essays and oral history.</p>
+        <svg class="cv-sig" viewBox={signature.viewBox} aria-label="Vanshika Singh"><path d={signature.d} /></svg>
+      </footer>
+    </main>
+  </body>
+</html>

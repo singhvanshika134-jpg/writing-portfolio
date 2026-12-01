@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://vanshika-singh.vercel.app',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/resume/pdf') })],
   prefetch: { defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
