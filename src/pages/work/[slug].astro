@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { SITE, readingOrder, metaLine, pad, type Work } from '../../lib/site';
 
@@ -24,7 +25,7 @@ const blocks = d.body.map((b, i, arr) => {
   return { ...b, dialogue, hang, drop: i === dropIdx };
 });
 
-const backHref = d.featured ? `/#w-${w.id}` : '/work/';
+const backHref = withBase(d.featured ? `/#w-${w.id}` : '/work/');
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -35,7 +36,7 @@ const jsonld = {
   inLanguage: 'en-IN',
   wordCount: d.words,
   timeRequired: `PT${d.readMinutes}M`,
-  url: new URL(`/work/${w.id}/`, Astro.site).href,
+  url: new URL(withBase(`/work/${w.id}/`), Astro.site).href,
   author: { '@type': 'Person', name: SITE.name, url: Astro.site?.href },
   ...(d.year ? { datePublished: String(d.year) } : {}),
   ...(d.publication ? { publisher: { '@type': 'Organization', name: d.publication } } : {}),
@@ -46,7 +47,7 @@ const jsonld = {
   <div class="progress" aria-hidden="true"></div>
   <header class="abar mono">
     <a href={backHref} data-back={w.id}><span class="draw">← {d.featured ? 'Back to work' : 'All work'}</span></a>
-    <a href="/#top"><span class="draw">Vanshika Singh</span></a>
+    <a href={withBase('/#top')}><span class="draw">Vanshika Singh</span></a>
   </header>
 
   <main id="main" class="article">
@@ -107,7 +108,7 @@ const jsonld = {
         )}
       </div>
 
-      <a class="next" href={`/work/${next.id}/`} data-cursor="read">
+      <a class="next" href={withBase(`/work/${next.id}/`)} data-cursor="read">
         <span class="next__row mono"><span>Next piece</span><span>{metaLine(next)} · {next.data.readMinutes} min</span></span>
         <span class="display next__title"><span class="draw">{next.data.title}</span></span>
       </a>
