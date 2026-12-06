@@ -1,4 +1,8 @@
 // Vanshika Singh: curriculum vitae (from Vanshika_Singh_Resume_2026.pdf), structured.
+
+/** Two-line profile that opens the PDF resume, aimed at writing / editorial roles. */
+export const summary =
+  'Writer and Communicative English graduate with newsroom experience at <em>Bangalore Mirror</em>, reporting and fact-checking bylined local stories to daily deadlines. Portfolio of 21 pieces across news, features, essays, oral history, scripts and fiction.';
 export const experience = [
   {
     role: 'Exhibition Sales Assistant',
@@ -30,7 +34,7 @@ export const experience = [
       'Researched, fact-checked, and wrote bylined news features and local stories for a daily newspaper.',
       'Conducted interviews, edited copy, and supported editorial workflows to meet daily publication deadlines.',
     ],
-    link: { href: '/work/doddakallasandra-roads/', label: 'Read her Bangalore Mirror report' },
+    link: { href: '/work/doddakallasandra-roads/', label: 'Read her Bangalore Mirror report', byline: '“Civic Neglect Turns Doddakallasandra Roads Into Dangerous Traps During Rains”' },
   },
   {
     role: 'Part-Time Associate',
@@ -87,9 +91,12 @@ export const skills = [
     group: 'Writing & Communication',
     items: [
       { label: 'Content Writing', icon: 'PenLine' },
+      { label: 'News & Feature Writing', icon: 'Newspaper' },
       { label: 'Copy Editing', icon: 'SpellCheck' },
       { label: 'Proofreading', icon: 'Search' },
-      { label: 'Journalism', icon: 'Newspaper' },
+      { label: 'Research & Fact-checking', icon: 'FileSearch' },
+      { label: 'Interviewing', icon: 'MicVocal' },
+      { label: 'Script & Creative Writing', icon: 'Clapperboard' },
     ],
   },
   {
@@ -114,11 +121,11 @@ export const skills = [
 ];
 
 export const leadership = [
+  { text: 'Reported and edited content for the college magazine, 2023–2024.', icon: 'Newspaper' },
   { text: "Organized and exhibited artwork in <em>Draw Until You Disappear</em>.", icon: 'Frame' },
   { text: 'Volunteered for CommE Live 2022, 2023 and 2024.', icon: 'HandHelping' },
   { text: 'Co-wrote and performed an original poetry piece at CommE Live 2023.', icon: 'Mic' },
   { text: 'Created a booklet on school nostalgia, built from collected stories.', icon: 'NotebookPen' },
-  { text: 'Reported and edited content for the college magazine, 2023–2024.', icon: 'Newspaper' },
   { text: "Designed and conducted <em>Look Up</em>, a birdwatching workshop.", icon: 'Binoculars' },
 ];
 

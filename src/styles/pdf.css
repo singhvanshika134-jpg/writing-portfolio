@@ -22,20 +22,22 @@ ul, ol { list-style: none; }
 .cv::after { content: ''; position: absolute; left: 0; top: 15mm; width: 3.2mm; height: 22mm; background: var(--red); }
 
 /* masthead */
-.cv-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8mm; padding-bottom: 5mm; border-bottom: 0.6pt solid var(--ink); }
+.cv-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8mm; padding-bottom: 4mm; border-bottom: 0.6pt solid var(--ink); }
 .cv-kicker { font: 500 6.6pt/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); display: flex; align-items: center; gap: 2.2mm; }
 .cv-dot { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--red); }
 .cv-name {
   margin-top: 0; font-family: var(--display); font-weight: 290; font-size: 40pt; line-height: 0.95; letter-spacing: -0.03em;
   font-variation-settings: 'SOFT' 40, 'WONK' 0; padding-bottom: 1mm;
 }
+.cv-sum { margin-top: 2.2mm; max-width: 112mm; font-size: 8.8pt; line-height: 1.42; color: var(--soft); }
+.cv-sum em { color: var(--ink); }
 .cv-contact { display: grid; gap: 1.2mm; font: 400 7.2pt/1.25 var(--mono); text-align: right; }
 .cv-contact span { color: var(--soft); text-transform: uppercase; letter-spacing: 0.1em; font-size: 5.8pt; margin-right: 2mm; }
 
 /* columns */
-.cv-cols { display: grid; grid-template-columns: 1.62fr 1fr; gap: 9mm; padding-top: 5.5mm; }
+.cv-cols { display: grid; grid-template-columns: 1.62fr 1fr; gap: 9mm; padding-top: 4.6mm; }
 .cv-side { border-left: 0.5pt solid var(--rule); padding-left: 6mm; }
-section + section { margin-top: 5mm; }
+section + section { margin-top: 4.4mm; }
 .cv-h {
   font-family: var(--display); font-weight: 340; font-size: 13pt; letter-spacing: -0.01em; line-height: 1;
   display: flex; align-items: baseline; gap: 2.4mm; padding-bottom: 2mm; margin-bottom: 3mm; border-bottom: 0.5pt solid var(--rule);
@@ -50,16 +52,19 @@ h3 { font-family: var(--display); font-weight: 420; font-size: 10.2pt; line-heig
 .cv-jobs { position: relative; padding-left: 5mm; }
 .cv-jobs::before { content: ''; position: absolute; left: 1.1mm; top: 1.5mm; bottom: 1.5mm; width: 0.5pt; background: var(--rule); }
 .cv-job { position: relative; }
-.cv-job + .cv-job { margin-top: 3.6mm; }
+.cv-job + .cv-job { margin-top: 3mm; }
 .cv-job::before { content: ''; position: absolute; left: -5mm; top: 1.3mm; width: 2.3mm; height: 2.3mm; border-radius: 50%; background: var(--red); }
 .cv-job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
 .cv-tag { font: 500 5.6pt/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); border: 0.5pt solid var(--rule); border-radius: 9pt; padding: 0.7mm 1.6mm; margin-left: 2mm; vertical-align: 1.5pt; }
-.cv-pts { margin-top: 1.4mm; display: grid; gap: 0.8mm; }
+.cv-pts { margin-top: 1.2mm; display: grid; gap: 0.6mm; }
 .cv-pts li { position: relative; padding-left: 3.4mm; }
 .cv-pts li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 1.8mm; height: 0.5pt; background: var(--red); }
 .cv-with { margin-top: 1.2mm; font-style: italic; color: var(--soft); }
+.cv-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+.cv-sub { font: 500 6.2pt/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 2.2mm; }
+.cv-jobs + .cv-sub { margin-top: 3.4mm; }
 
-.cv-lead { display: grid; gap: 1.1mm; counter-reset: l; }
+.cv-lead { display: grid; gap: 0.9mm; counter-reset: l; }
 .cv-lead li { position: relative; padding-left: 6mm; counter-increment: l; }
 .cv-lead li::before { content: counter(l, decimal-leading-zero); position: absolute; left: 0; top: 0.15em; font: 500 6pt/1 var(--mono); color: var(--red); }
 
@@ -77,7 +82,7 @@ h3 { font-family: var(--display); font-weight: 420; font-size: 10.2pt; line-heig
 .cv-int { color: var(--ink); }
 
 /* footer */
-.cv-foot { display: flex; justify-content: space-between; align-items: end; border-top: 0.5pt solid var(--rule); padding-top: 3mm; }
+.cv-foot { display: flex; justify-content: space-between; align-items: end; border-top: 0.5pt solid var(--rule); padding-top: 2.4mm; }
 .cv-foot p { font-style: italic; color: var(--soft); font-size: 8pt; }
 .cv-sig { width: 38mm; height: auto; color: var(--red); }
 .cv-sig path { fill: currentColor; }

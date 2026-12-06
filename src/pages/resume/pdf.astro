@@ -7,11 +7,16 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../../styles/pdf.css';
 import { SITE, featuredWork } from '../../lib/site';
-import { experience, education, skills, leadership, interests } from '../../data/resume';
+import { summary, experience, education, skills, leadership, interests } from '../../data/resume';
 import signature from '../../generated/signature.json';
 
 const writing = (await featuredWork()).slice(0, 5);
 const site = 'vanshika-singh.vercel.app';
+// Writing roles first: the newsroom job leads, the rest follow in date order.
+const groups = [
+  { title: 'Editorial', jobs: experience.filter((e) => e.highlight) },
+  { title: 'Communications, outreach & sales', jobs: experience.filter((e) => !e.highlight) },
+];
 ---
 
 <!doctype html>
@@ -26,8 +31,10 @@ const site = 'vanshika-singh.vercel.app';
       <header class="cv-head">
         <div>
           <h1 class="cv-name">Vanshika Singh</h1>
+          <p class="cv-sum" set:html={summary} />
         </div>
         <ul class="cv-contact">
+          <li><span>Phone</span><a href={SITE.phoneHref}>{SITE.phone}</a></li>
           <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><span>LinkedIn</span><a href={SITE.linkedin}>linkedin.com/in/{SITE.linkedinHandle}</a></li>
           <li><span>Portfolio</span><a href={`https://${site}`}>{site}</a></li>
@@ -39,8 +46,11 @@ const site = 'vanshika-singh.vercel.app';
         <div class="cv-main">
           <section>
             <h2 class="cv-h"><span>01</span>Experience</h2>
+            {groups.map((g) => (
+            <Fragment>
+            <h4 class="cv-sub">{g.title}</h4>
             <ol class="cv-jobs">
-              {experience.map((e) => (
+              {g.jobs.map((e) => (
                 <li class:list={['cv-job', { hl: e.highlight }]}>
                   <div class="cv-job__head">
                     <h3>{e.role}{e.kind === 'Freelance' && <span class="cv-tag">Freelance</span>}</h3>
@@ -49,9 +59,12 @@ const site = 'vanshika-singh.vercel.app';
                   <p class="cv-org"><em>{e.org}</em>{e.kind !== 'Freelance' && <span> · {e.kind}</span>}</p>
                   <ul class="cv-pts">{e.points.map((p) => <li>{p}</li>)}</ul>
                   {e.with && <p class="cv-with">Worked with {e.with.join(', ')}.</p>}
+                  {e.link && <p class="cv-with">Published: <a class="cv-link" href={`https://${site}${e.link.href}`}>{e.link.byline}</a></p>}
                 </li>
               ))}
             </ol>
+            </Fragment>
+            ))}
           </section>
 
           <section>
