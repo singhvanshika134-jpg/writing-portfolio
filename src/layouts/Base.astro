@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/newsreader/wght.css';
 import '@fontsource-variable/newsreader/wght-italic.css';
@@ -19,7 +20,7 @@ interface Props {
 }
 const { title = SITE.title, description = SITE.description, page, jsonld = [], type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL('/og.png', Astro.site).href;
+const og = new URL(withBase('/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -30,8 +31,8 @@ const og = new URL('/og.png', Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="theme-color" content="#efe9de" />
     <meta name="author" content={SITE.name} />
     <meta property="og:type" content={type} />
