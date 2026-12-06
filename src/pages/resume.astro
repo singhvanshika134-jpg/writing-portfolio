@@ -1,4 +1,3 @@
----
 import Base from '../layouts/Base.astro';
 import { getImage } from 'astro:assets';
 import collegeImg from '../assets/college.jpg';
@@ -50,7 +49,7 @@ const person = {
         <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><Fragment set:html={linkedinIcon} /><span class="draw">{SITE.linkedinHandle}</span></a></li>
       </ul>
       <div class="rz-actions" data-rz-fade>
-        <a class="rz-btn mono" href="/Vanshika-Singh-Resume.pdf" download="Vanshika-Singh-Resume.pdf" data-astro-reload><Fragment set:html={icon('Download')} />Download PDF</a>
+        <a class="rz-btn mono" href="https://drive.google.com/drive/folders/1UtuxSRPzyUZagb4ENP1GMANwW_PiGw55" target="_blank" rel="noopener noreferrer"><Fragment set:html={icon('Download')} />View PDF</a>
         <a class="rz-btn rz-btn--ghost mono" href="/work/">Read the work <Fragment set:html={icon('ArrowUpRight')} /></a>
       </div>
     </header>
