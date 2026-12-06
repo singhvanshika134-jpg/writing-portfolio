@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { getImage } from 'astro:assets';
 import collegeImg from '../assets/college.jpg';
@@ -35,8 +36,8 @@ const person = {
 
 <Base page="resume" title="Resume · Vanshika Singh" description="Resume of Vanshika Singh: journalism intern at Bangalore Mirror, B.A. (Honours) Communicative English at Mount Carmel College, Bengaluru. Writing, editing, media and outreach." jsonld={[person]}>
   <header class="abar mono">
-    <a href="/#top"><span class="draw">← Vanshika Singh</span></a>
-    <a href="/#work"><span class="draw">Selected work</span></a>
+    <a href={withBase('/#top')}><span class="draw">← Vanshika Singh</span></a>
+    <a href={withBase('/#work')}><span class="draw">Selected work</span></a>
   </header>
 
   <main id="main" class="rz">
@@ -51,7 +52,7 @@ const person = {
       </ul>
       <div class="rz-actions" data-rz-fade>
         <a class="rz-btn mono" href="https://drive.google.com/drive/folders/1UtuxSRPzyUZagb4ENP1GMANwW_PiGw55" target="_blank" rel="noopener noreferrer"><Fragment set:html={icon('Download')} />View PDF</a>
-        <a class="rz-btn rz-btn--ghost mono" href="/work/">Read the work <Fragment set:html={icon('ArrowUpRight')} /></a>
+        <a class="rz-btn rz-btn--ghost mono" href={withBase('/work/')}>Read the work <Fragment set:html={icon('ArrowUpRight')} /></a>
       </div>
     </header>
 
@@ -90,7 +91,7 @@ const person = {
               {e.with && (
                 <p class="rz-with"><span class="mono">Worked with</span>{e.with.map((b) => <span class="rz-chip">{b}</span>)}</p>
               )}
-              {e.link && <a class="mono rz-link" href={e.link.href}><span class="draw">{e.link.label}</span> →</a>}
+              {e.link && <a class="mono rz-link" href={withBase(e.link.href)}><span class="draw">{e.link.label}</span> →</a>}
             </li>
           ))}
         </ol>
@@ -177,7 +178,7 @@ const person = {
       </ul>
     </section>
 
-    <a class="next rz-next" href="/#contact">
+    <a class="next rz-next" href={withBase('/#contact')}>
       <span class="next__row mono"><span>Get in touch</span><span>{SITE.email}</span></span>
       <span class="display next__title"><span class="draw">Write to Vanshika</span></span>
     </a>
