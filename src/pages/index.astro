@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import NameMark from '../components/NameMark.astro';
 import { getImage } from 'astro:assets';
@@ -35,7 +36,7 @@ const person = {
   description: SITE.description,
   email: `mailto:${SITE.email}`,
   url: Astro.site?.href,
-  image: new URL('/og.png', Astro.site).href,
+  image: new URL(withBase('/og.png'), Astro.site).href,
   sameAs: [SITE.linkedin],
   knowsAbout: ['Creative writing', 'Fiction', 'Screenwriting', 'Journalism', 'Oral history', 'Copy editing'],
   homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
@@ -52,7 +53,7 @@ const works = {
       '@type': 'CreativeWork',
       name: w.data.title,
       genre: w.data.type,
-      url: new URL(`/work/${w.id}/`, Astro.site).href,
+      url: new URL(withBase(`/work/${w.id}/`), Astro.site).href,
       author: { '@type': 'Person', name: SITE.name },
       wordCount: w.data.words,
       ...(w.data.year ? { datePublished: String(w.data.year) } : {}),
@@ -74,7 +75,7 @@ const works = {
       <ul class="nav__links mono">
         <li><a href="#about" data-scroll><span class="draw">About</span></a></li>
         <li><a href="#work" data-scroll><span class="draw">Work</span></a></li>
-        <li><a href="/resume/"><span class="draw">Resume</span></a></li>
+        <li><a href={withBase('/resume/')}><span class="draw">Resume</span></a></li>
         <li><a href="#contact" data-scroll><span class="draw">Contact</span></a></li>
       </ul>
     </nav>
@@ -180,14 +181,14 @@ const works = {
         <h2 class="display work__title" id="work-title">Selected work<sup>({pad(featured.length)})</sup></h2>
         <div class="work__intro">
           <p>Short fiction, scripts, reportage, essays and an oral history. Six to begin with.</p>
-          {all.length > 6 && <a class="mono" href="/work/"><span class="draw">All work ({all.length}) →</span></a>}
+          {all.length > 6 && <a class="mono" href={withBase('/work/')}><span class="draw">All work ({all.length}) →</span></a>}
         </div>
       </div>
 
       <ol class="stack" role="list">
         {featured.map((w, i) => (
           <li class="stack__item" style={`--i:${i}`} id={`w-${w.id}`}>
-            <a class="page" href={`/work/${w.id}/`} data-cursor="read" data-card={w.id}>
+            <a class="page" href={withBase(`/work/${w.id}/`)} data-cursor="read" data-card={w.id}>
               <span class="page__sweep" aria-hidden="true"></span>
               <span class="page__index" aria-hidden="true">{pad(i + 1)}</span>
               <span class="page__meta mono">
@@ -227,8 +228,8 @@ const works = {
               <ul class="socials mono" aria-label="Elsewhere">
                 <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><span class="draw">LinkedIn</span> ↗</a></li>
                 <li><a href={`mailto:${SITE.email}`}><span class="draw">Write an email</span> ↗</a></li>
-                <li><a href="/resume/"><span class="draw">Resume</span> →</a></li>
-                <li><a href="/work/"><span class="draw">The full archive</span> →</a></li>
+                <li><a href={withBase('/resume/')}><span class="draw">Resume</span> →</a></li>
+                <li><a href={withBase('/work/')}><span class="draw">The full archive</span> →</a></li>
               </ul>
               <svg class="signature" viewBox={signature.viewBox} role="img" aria-label="Signed, Vanshika Singh">
                 <path d={signature.d} pathLength="1" />
