@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -496,7 +497,7 @@ function startInk(env: Env, bloom: boolean): { ready: Promise<void> } {
   const wantGL = !reduced() && finePointer() && window.innerWidth >= 1024 && !!window.WebGLRenderingContext;
   if (wantGL) {
     const ready = import('./ink')
-      .then(({ createInk }) => createInk(fig, '/tex/portrait.jpg'))
+      .then(({ createInk }) => createInk(fig, withBase('/tex/portrait.jpg')))
       .then((inst) => { env.onTeardown(inst.destroy); })
       .catch(() => cssInk(env, fig, false));
     return { ready: ready.then(() => {}) };
