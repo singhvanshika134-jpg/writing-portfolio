@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { allWork, pad } from '../../lib/site';
 
@@ -13,8 +14,8 @@ let n = 0;
 
 <Base page="index" title="All work · Vanshika Singh" description={`The complete archive: ${all.length} pieces of fiction, scripts, reportage, reviews, personal essays and oral history by Vanshika Singh.`}>
   <header class="abar mono">
-    <a href="/#work"><span class="draw">← Selected work</span></a>
-    <a href="/#top"><span class="draw">Vanshika Singh</span></a>
+    <a href={withBase('/#work')}><span class="draw">← Selected work</span></a>
+    <a href={withBase('/#top')}><span class="draw">Vanshika Singh</span></a>
   </header>
   <main id="main" class="index">
     <h1 class="display index__title">All work<span class="mono" style="font-size:12px;vertical-align:top;margin-left:.8em;color:var(--ink-soft)">({pad(all.length)})</span></h1>
@@ -24,7 +25,7 @@ let n = 0;
         <ol class="index__list" role="list">
           {g.items.map((w) => (
             <li>
-              <a class="index__row" href={`/work/${w.id}/`} data-cursor="read">
+              <a class="index__row" href={withBase(`/work/${w.id}/`)} data-cursor="read">
                 <span class="mono index__n">{pad(++n)}</span>
                 <span class="index__t" transition:name={`title-${w.id}`} data-morph><span class="draw">{w.data.title}</span></span>
                 <span class="mono index__m">{[w.data.type, w.data.publication, w.data.year].filter(Boolean).join(' · ')} · {w.data.readMinutes} min</span>
