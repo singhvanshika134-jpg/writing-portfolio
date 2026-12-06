@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -6,6 +7,6 @@ import Base from '../layouts/Base.astro';
   <main id="main" class="lost">
     <p class="display lost__code" aria-hidden="true">404</p>
     <h1 class="mono lost__type" data-type="This page was never written.">This page was never written.</h1>
-    <p><a class="mono" href="/"><span class="draw">← Back to the beginning</span></a></p>
+    <p><a class="mono" href={withBase('/')}><span class="draw">← Back to the beginning</span></a></p>
   </main>
 </Base>
