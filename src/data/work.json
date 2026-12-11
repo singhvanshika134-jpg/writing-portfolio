@@ -13,8 +13,8 @@
   "firstLine": "The hand puts the flower on the concrete road as if it knew she would pick it up.",
   "words": 1030,
   "readMinutes": 4,
-  "featured": true,
-  "featuredOrder": 2,
+  "featured": false,
+  "featuredOrder": -1,
   "order": 0,
   "externalUrl": null,
   "body": [
@@ -1446,8 +1446,8 @@
   "firstLine": "The room is moderately lit, curtains are drawn.",
   "words": 2123,
   "readMinutes": 9,
-  "featured": true,
-  "featuredOrder": 4,
+  "featured": false,
+  "featuredOrder": -1,
   "order": 5,
   "externalUrl": null,
   "body": [
@@ -2552,8 +2552,8 @@
  {
   "id": "doombox",
   "title": "DoomBox — Ad Brief & Creative Brief",
-  "category": "Fiction",
-  "section": "Scripts & Pitch Decks",
+  "category": "Copywriting",
+  "section": "Campaigns & Brand Copy",
   "type": "Ad Brief",
   "format": "Ad & Creative Brief",
   "publication": null,
@@ -2563,9 +2563,9 @@
   "firstLine": "Product Description: DoomBox is a service that uses voice and tactile methods (such as a slap or a punch) to convey the anger of one person to another explosively and dramatically.",
   "words": 457,
   "readMinutes": 2,
-  "featured": false,
-  "featuredOrder": -1,
-  "order": 8,
+  "featured": true,
+  "featuredOrder": 3,
+  "order": -0.5,
   "externalUrl": null,
   "body": [
    {
@@ -2929,7 +2929,7 @@
   "words": 2152,
   "readMinutes": 9,
   "featured": true,
-  "featuredOrder": 3,
+  "featuredOrder": 4,
   "order": 13,
   "externalUrl": null,
   "body": [
@@ -2998,7 +2998,7 @@
   "words": 400,
   "readMinutes": 2,
   "featured": true,
-  "featuredOrder": 7,
+  "featuredOrder": 5,
   "order": 14,
   "externalUrl": null,
   "body": [
@@ -3291,8 +3291,8 @@
   "firstLine": "My relationship with films is not a constant one but surely intimate.",
   "words": 1382,
   "readMinutes": 6,
-  "featured": true,
-  "featuredOrder": 6,
+  "featured": false,
+  "featuredOrder": -1,
   "order": 18,
   "externalUrl": null,
   "body": [
@@ -3373,8 +3373,8 @@
   "firstLine": "I have lost the grasp of my mother tongue, which was supposed to be Bhojpuri.",
   "words": 5530,
   "readMinutes": 24,
-  "featured": true,
-  "featuredOrder": 5,
+  "featured": false,
+  "featuredOrder": -1,
   "order": 20,
   "externalUrl": null,
   "body": [
@@ -3876,8 +3876,8 @@
   "firstLine": "A farmaish is a song request, the word radio hosts used when reading out listeners’ letters.",
   "words": 158,
   "readMinutes": 1,
-  "featured": false,
-  "featuredOrder": -1,
+  "featured": true,
+  "featuredOrder": 2,
   "order": -1,
   "externalUrl": null,
   "body": [
