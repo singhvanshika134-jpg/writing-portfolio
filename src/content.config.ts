@@ -12,7 +12,7 @@ const work = defineCollection({
   loader: file('src/data/work.json'),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['Fiction', 'Non-fiction']),
+    category: z.enum(['Fiction', 'Non-fiction', 'Copywriting']),
     section: z.string(),
     type: z.string(),
     format: z.string(),

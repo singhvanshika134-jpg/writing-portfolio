@@ -3643,5 +3643,277 @@
     ]
    }
   ]
+ },
+ {
+  "id": "ministry-of-leaks",
+  "title": "The Ministry of Leaks",
+  "category": "Copywriting",
+  "section": "Campaigns & Brand Copy",
+  "type": "Social Campaign",
+  "format": "Spec Campaign · Reel, Static, Carousel",
+  "publication": "Spec work",
+  "year": 2026,
+  "byline": "Written as a junior copywriter assignment",
+  "dek": "A spec social campaign for Whisper: the brand sets up a national department to fix every leak in India, and fails at all of them except one.",
+  "firstLine": "Whisper has spent decades declaring that it stops leaks.",
+  "words": 538,
+  "readMinutes": 2,
+  "featured": true,
+  "featuredOrder": 6,
+  "order": 21,
+  "externalUrl": null,
+  "body": [
+   {
+    "type": "p",
+    "text": "Whisper has spent decades declaring that it stops leaks. That makes it the one brand which can take the claim far too seriously and get away with it."
+   },
+   {
+    "type": "blockquote",
+    "text": "The idea: Whisper decides its expertise should serve the nation and sets up a department to fix every leak in India: roofs, pens, office gossip, film spoilers. It fails at all of them except one."
+   },
+   {
+    "type": "h3",
+    "text": "Concept 1 · Organic reel: The press conference"
+   },
+   {
+    "type": "p",
+    "text": "A mock government briefing where Whisper announces a national anti-leak mission. Objective: awareness and shares."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Officers in hard hats, hands raised. “I solemnly swear to stop every leak in India. Wherever it drips.”",
+     "Dripping ceiling. An officer climbs a ladder, presses a pad onto it and salutes. A drop lands on his forehead.",
+     "Ink spreading across a white shirt pocket. A pad is taped over it. The stain keeps growing around the edges.",
+     "Office pantry. A pad is placed over the mouth of a colleague mid-gossip. She keeps talking through it.",
+     "An officer dives across a sofa to cover a phone with a pad. The film spoiler is read aloud anyway.",
+     "Reporter: “Has anything stopped dripping?” Long pause. Officer: “We remain extremely effective at one leak.”",
+     "End card: Whisper. Sworn to stop every leak. Good at exactly one."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Caption: Our mission was simple: fix every leak in India. Execution was another matter. Spotted a leak? Report it below. Our officers will look into it. That’s all they’ll do."
+   },
+   {
+    "type": "p",
+    "text": "Supporting copy: Update: The roof work is our second priority. Period protection remains our first."
+   },
+   {
+    "type": "h3",
+    "text": "Concept 2 · Performance static: The admission"
+   },
+   {
+    "type": "direction",
+    "text": "Visual: a pad stuck to a ceiling, a bucket beneath it, still filling. A small “Ministry of Leaks” stamp in the corner."
+   },
+   {
+    "type": "p",
+    "text": "Headline: We can’t fix your roof."
+   },
+   {
+    "type": "p",
+    "text": "Copy: We tried. So we’re sticking to what we know. Whisper Ultra, for a leak-free night."
+   },
+   {
+    "type": "p",
+    "text": "CTA: See what we’re actually good at"
+   },
+   {
+    "type": "h3",
+    "text": "Concept 3 · Performance carousel: The annual leak report"
+   },
+   {
+    "type": "p",
+    "text": "The Ministry publishes its performance report, rating itself on every leak it attempted. Objective: consideration and purchase."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Ministry of Leaks: Annual Report. How useful were we? Swipe →",
+     "Monsoon roof. Usefulness: 2/10. Morale: high.",
+     "The pen in your white shirt. 3/10. We arrived too late.",
+     "The gravy in your biryani parcel. 4/10. We contained it. We also ate it.",
+     "Your cousin, in the family group. 0/10. No pad is big enough.",
+     "Your period. 10/10. Our best-performing department since day one.",
+     "Whisper Ultra. One leak, handled properly. Shop now."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Caption: Some leaks need a plumber. Some need a new cousin. One needs us."
+   },
+   {
+    "type": "h3",
+    "text": "Why these three work"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Reel: Whisper gets a ridiculous ambition, and the comedy is watching it fail in public. Asking people to “report a leak” invites the comments and tags that organic reach depends on.",
+     "Static: An ad that admits failure is unexpected enough to stop a scroll, and the admission leads directly to the benefit and the button.",
+     "Carousel: A ranking gives people a reason to keep swiping. The period is the only 10/10, so the punchline and the sales message are the same slide.",
+     "Audience: Women of 15 to 35 have seen the same pad ad for twenty years. This puts a pad on screen in public, with no embarrassment and no lecture."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "greentech-website",
+  "title": "Paid for Power, Not Panels",
+  "category": "Copywriting",
+  "section": "Campaigns & Brand Copy",
+  "type": "Website Copy",
+  "format": "Spec Work · B2B Website",
+  "publication": "Spec work",
+  "year": 2026,
+  "byline": "Written as a junior copywriter assignment",
+  "dek": "Positioning and homepage copy for Greentech, a rooftop solar company that gets paid for power delivered, written for CFOs, facility heads and plant owners.",
+  "firstLine": "Your roof is 40,000 sq ft of unpaid work.",
+  "words": 435,
+  "readMinutes": 2,
+  "featured": false,
+  "featuredOrder": -1,
+  "order": 22,
+  "externalUrl": null,
+  "body": [
+   {
+    "type": "h3",
+    "text": "Positioning"
+   },
+   {
+    "type": "blockquote",
+    "text": "For CFOs, facility heads and plant owners with idle roof space and a rising power bill, Greentech is the solar company that gets paid for power delivered, not panels installed."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Relevant: it talks about what the buyer already measures: rupees per unit, payback and uptime.",
+     "Different: competitors are paid at handover. Greentech is paid on generation, so its incentive matches the client’s for the life of the plant."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Hero"
+   },
+   {
+    "type": "p",
+    "text": "Your roof is 40,000 sq ft of unpaid work."
+   },
+   {
+    "type": "p",
+    "text": "Let us help you turn your roof into a power plant. Pay for the units it generates, at a rate lower than your grid tariff."
+   },
+   {
+    "type": "p",
+    "text": "CTA: See what my roof can earn"
+   },
+   {
+    "type": "direction",
+    "text": "UX note: an aerial view of a bare factory roof fills with panels as the page loads, with a rupee counter rising beside it. The button opens a two-field calculator (monthly bill, state) that returns annual savings and a per-unit rate."
+   },
+   {
+    "type": "h3",
+    "text": "01 · ROI and cost savings: ₹10 Cr of sales without selling anything."
+   },
+   {
+    "type": "p",
+    "text": "Every rupee cut from your power bill goes straight to profit, so at a 10% margin, ₹1 Cr saved is worth ₹10 Cr of new revenue. With no capex option, those savings start with your first bill."
+   },
+   {
+    "type": "direction",
+    "text": "An equation graphic, “₹1 Cr saved = ₹10 Cr sold”, with a margin slider the visitor can drag to see their own number."
+   },
+   {
+    "type": "h3",
+    "text": "02 · Efficiency and uptime: We only earn if it generates."
+   },
+   {
+    "type": "p",
+    "text": "Every plant is monitored round the clock, and faults are fixed before they reach your bill because they reach ours first. Installation happens above your operations, without stopping a single shift."
+   },
+   {
+    "type": "direction",
+    "text": "A mock live dashboard with an uptime counter, plus a badge reading “0 production hours lost during install”."
+   },
+   {
+    "type": "h3",
+    "text": "03 · ESG and compliance: How your factory is powered matters to your next big buyer."
+   },
+   {
+    "type": "p",
+    "text": "Large buyers now audit suppliers on emissions, and clean power is fast becoming a condition of the order. Every unit we generate is metered and logged, so your answer arrives as a report ready for audit."
+   },
+   {
+    "type": "direction",
+    "text": "A preview of the report page with a “Download sample report” link. Line icons for BRSR, supplier audits and renewable purchase obligations."
+   },
+   {
+    "type": "h3",
+    "text": "04 · Energy independence: Next year’s tariff hike won’t be your problem."
+   },
+   {
+    "type": "p",
+    "text": "Your rate per unit is agreed once and held for the life of the plant, which turns power into a line item you can forecast. Add storage and your critical lines keep running through outages, with far less diesel."
+   },
+   {
+    "type": "direction",
+    "text": "A chart with two lines that draws on scroll: the grid tariff climbing, the Greentech rate flat. The gap is shaded and labelled “your savings”."
+   }
+  ]
+ },
+ {
+  "id": "farmaish",
+  "title": "Farmaish",
+  "category": "Copywriting",
+  "section": "Campaigns & Brand Copy",
+  "type": "Brand Naming",
+  "format": "Spec Work · Naming & Positioning",
+  "publication": "Spec work",
+  "year": 2026,
+  "byline": "Written as a junior copywriter assignment",
+  "dek": "A naming sprint for a neighbourhood vinyl cocktail bar built on Indian nostalgia: three names, three directions, a positioning line and taglines.",
+  "firstLine": "A farmaish is a song request, the word radio hosts used when reading out listeners’ letters.",
+  "words": 158,
+  "readMinutes": 1,
+  "featured": false,
+  "featuredOrder": -1,
+  "order": 23,
+  "externalUrl": null,
+  "body": [
+   {
+    "type": "h3",
+    "text": "Three names, three directions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Farmaish (the music memory): a farmaish is a song request, the word radio hosts used when reading out listeners’ letters. Here you request a record, and a drink.",
+     "Remastered (the concept): a remastered record brings an old favourite back with new clarity. The bar does the same with the flavours and sounds people grew up on.",
+     "Mandali (the people): a mandali is a close gang that gathers for each other’s company, often around music. It is about who you came with, not who is on the list.",
+     "Bonus, Living Room: the room every Indian home kept for guests, where the music system lived and the good glasses came out."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Positioning"
+   },
+   {
+    "type": "blockquote",
+    "text": "For city people who want a great drink without the performance, Farmaish is the neighbourhood vinyl bar where Indian nostalgia is poured into craft cocktails and played on request."
+   },
+   {
+    "type": "h3",
+    "text": "One word. Three jobs."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mehfil meets mixology.",
+     "Pour yourself a favourite.",
+     "Familiar tastes, spun differently."
+    ]
+   }
+  ]
  }
 ]

@@ -2,7 +2,7 @@
 
 /** Two-line profile that opens the PDF resume, aimed at writing / editorial roles. */
 export const summary =
-  'Writer and Communicative English graduate with newsroom experience at <em>Bangalore Mirror</em>, reporting and fact-checking bylined local stories to daily deadlines. Portfolio of 21 pieces across news, features, essays, oral history, scripts and fiction.';
+  'Writer and Communicative English graduate with newsroom experience at <em>Bangalore Mirror</em>, reporting and fact-checking bylined local stories to daily deadlines. Portfolio of 24 pieces across copywriting campaigns, news, features, essays, oral history, scripts and fiction.';
 export const experience = [
   {
     role: 'Exhibition Sales Assistant',
@@ -90,6 +90,8 @@ export const skills = [
   {
     group: 'Writing & Communication',
     items: [
+      { label: 'Copywriting', icon: 'Type' },
+      { label: 'Brand Naming & Positioning', icon: 'Tag' },
       { label: 'Content Writing', icon: 'PenLine' },
       { label: 'News & Feature Writing', icon: 'Newspaper' },
       { label: 'Copy Editing', icon: 'SpellCheck' },
