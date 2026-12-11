@@ -31,7 +31,7 @@ ul, ol { list-style: none; }
 }
 .cv-sum { margin-top: 2.2mm; max-width: 112mm; font-size: 8.8pt; line-height: 1.42; color: var(--soft); }
 .cv-sum em { color: var(--ink); }
-.cv-contact { display: grid; gap: 1.2mm; font: 400 7.2pt/1.25 var(--mono); text-align: right; }
+.cv-contact { max-width: 62mm; display: grid; gap: 1.2mm; font: 400 7.2pt/1.25 var(--mono); text-align: right; }
 .cv-contact span { color: var(--soft); text-transform: uppercase; letter-spacing: 0.1em; font-size: 5.8pt; margin-right: 2mm; }
 
 /* columns */

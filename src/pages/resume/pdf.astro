@@ -11,7 +11,7 @@ import { summary, experience, education, skills, leadership, interests } from '.
 import signature from '../../generated/signature.json';
 
 const writing = (await featuredWork()).slice(0, 5);
-const site = 'vanshika-singh.vercel.app';
+const site = 'singhvanshika134-jpg.github.io/writing-portfolio';
 // Writing roles first: the newsroom job leads, the rest follow in date order.
 const groups = [
   { title: 'Editorial', jobs: experience.filter((e) => e.highlight) },
@@ -37,7 +37,7 @@ const groups = [
           <li><span>Phone</span><a href={SITE.phoneHref}>{SITE.phone}</a></li>
           <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><span>LinkedIn</span><a href={SITE.linkedin}>linkedin.com/in/{SITE.linkedinHandle}</a></li>
-          <li><span>Portfolio</span><a href={`https://${site}`}>{site}</a></li>
+          <li><span>Portfolio</span><a href={`https://${site}`}>singhvanshika134-jpg.github.io<wbr />/writing-portfolio</a></li>
           <li><span>Based in</span>Bengaluru, India</li>
         </ul>
       </header>
@@ -103,7 +103,7 @@ const groups = [
                 <li><a href={`https://${site}/work/${w.id}/`}>{w.data.title}</a><span>{[w.data.type, w.data.publication].filter(Boolean).join(' · ')}</span></li>
               ))}
             </ul>
-            <p class="cv-more">24 pieces at {site}</p>
+            <p class="cv-more"><a href={`https://${site}/work/`}>All 24 pieces in the portfolio</a></p>
           </section>
 
           <section>
