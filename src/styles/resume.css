@@ -10,6 +10,9 @@
 .rz-name { margin-top: clamp(16px, 3vh, 28px); font-size: clamp(56px, 10.5vw, 188px); font-weight: 280; letter-spacing: -0.035em; line-height: 1; padding-bottom: 0.1em; }
 .rz-dek { margin-top: clamp(20px, 4vh, 40px); max-width: 44ch; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.42; color: var(--ink-soft); font-style: italic; }
 .rz-dek em { font-style: normal; color: var(--ink); }
+.rz-sum { max-width: 62ch; margin-top: clamp(20px, 3.5vh, 36px); font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; }
+.rz-lead.rz-lead--work { grid-template-columns: 3ch 1fr auto; }
+.rz-lead.rz-lead--work .rz-kind { color: var(--ink-soft); font-size: 12px; text-align: right; }
 .rz-contact { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(28px, 5vh, 48px); text-transform: none; letter-spacing: 0.02em; font-size: 13px; }
 .rz-contact a, .rz-contact span { display: inline-flex; align-items: center; gap: 10px; }
 .rz-contact svg { width: 16px; height: 16px; color: var(--red); }

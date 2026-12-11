@@ -68,26 +68,24 @@ const groups = [
           </section>
 
           <section>
-            <h2 class="cv-h"><span>02</span>Leadership &amp; projects</h2>
+            <h2 class="cv-h"><span>05</span>Leadership &amp; projects</h2>
             <ul class="cv-lead">{leadership.map((l) => <li set:html={l.text} />)}</ul>
           </section>
         </div>
 
         <aside class="cv-side">
           <section>
-            <h2 class="cv-h"><span>03</span>Education</h2>
-            {education.map((e) => (
-              <div class="cv-edu">
-                <p class="cv-date">{e.period} · {e.place.split(',')[0]}</p>
-                <h3>{e.degree}</h3>
-                <p class="cv-org"><em>{e.school}</em>{e.score && <span> · {e.score}%</span>}</p>
-                {e.subjects && <p class="cv-subj">{e.subjects.join(' · ')}</p>}
-              </div>
-            ))}
+            <h2 class="cv-h"><span>02</span>Selected work</h2>
+            <ul class="cv-writing">
+              {writing.map((w) => (
+                <li><a href={`https://${site}/work/${w.id}/`}>{w.data.title}</a><span>{[w.data.type, w.data.publication].filter(Boolean).join(' · ')}</span></li>
+              ))}
+            </ul>
+            <p class="cv-more"><a href={`https://${site}/work/`}>All 24 pieces in the portfolio</a></p>
           </section>
 
           <section>
-            <h2 class="cv-h"><span>04</span>Skills</h2>
+            <h2 class="cv-h"><span>03</span>Skills</h2>
             {skills.map((g) => (
               <div class="cv-skill">
                 <h3>{g.group}</h3>
@@ -97,13 +95,15 @@ const groups = [
           </section>
 
           <section>
-            <h2 class="cv-h"><span>05</span>Selected writing</h2>
-            <ul class="cv-writing">
-              {writing.map((w) => (
-                <li><a href={`https://${site}/work/${w.id}/`}>{w.data.title}</a><span>{[w.data.type, w.data.publication].filter(Boolean).join(' · ')}</span></li>
-              ))}
-            </ul>
-            <p class="cv-more"><a href={`https://${site}/work/`}>All 24 pieces in the portfolio</a></p>
+            <h2 class="cv-h"><span>04</span>Education</h2>
+            {education.map((e) => (
+              <div class="cv-edu">
+                <p class="cv-date">{e.period} · {e.place.split(',')[0]}</p>
+                <h3>{e.degree}</h3>
+                <p class="cv-org"><em>{e.school}</em>{e.score && <span> · {e.score}%</span>}</p>
+                {e.subjects && <p class="cv-subj">{e.subjects.join(' · ')}</p>}
+              </div>
+            ))}
           </section>
 
           <section>

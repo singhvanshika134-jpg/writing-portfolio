@@ -6,8 +6,9 @@ import collegeImg from '../assets/college.jpg';
 import schoolImg from '../assets/school.jpg';
 import * as icons from 'lucide-static';
 import '../styles/resume.css';
-import { SITE, pad } from '../lib/site';
-import { experience, education, skills, leadership, interests } from '../data/resume';
+import { SITE, pad, featuredWork, metaLine } from '../lib/site';
+import { summary, experience, education, skills, leadership, interests } from '../data/resume';
+const selected = await featuredWork();
 
 const photos: Record<string, { src: typeof collegeImg; alt: string; pos: string; credit: string; href: string }> = {
   college: { src: collegeImg, alt: 'The east entrance of Mount Carmel College Autonomous on Palace Road, Bengaluru: a stone arch with the college name in Kannada and English above mustard-yellow gates.', pos: '50% 38%', credit: 'Photo: Blue.painting, CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Mount_Carmel_College_Bangalore_entrance_East_side_pictured_April_2024.jpg' },
@@ -24,7 +25,7 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
-  jobTitle: 'Writer',
+  jobTitle: 'Copywriter and content writer',
   email: `mailto:${SITE.email}`,
   url: Astro.site?.href,
   sameAs: [SITE.linkedin],
@@ -45,6 +46,7 @@ const person = {
     <header class="rz-head">
       <p class="mono rz-kicker" data-rz-fade>Resume</p>
       <h1 class="display rz-name" data-rz-lines>Vanshika Singh</h1>
+      <p class="rz-sum" data-rz-fade set:html={summary} />
       <ul class="rz-contact mono" data-rz-stagger>
         <li><a href={`mailto:${SITE.email}`}><Fragment set:html={icon('Mail')} /><span class="draw">{SITE.email}</span></a></li>
         <li><span><Fragment set:html={icon('MapPin')} />Bengaluru, India</span></li>
@@ -98,10 +100,47 @@ const person = {
       </div>
     </section>
 
+    <!-- selected work -->
+    <section class="rz-sec" aria-labelledby="rz-work">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">02</p>
+        <h2 class="display rz-title" id="rz-work" data-rz-lines>Selected work</h2>
+      </div>
+      <ol class="rz-leadlist" role="list" data-rz-stagger>
+        {selected.map((w, i) => (
+          <li class="rz-lead rz-lead--work">
+            <span class="mono rz-lead__n">{pad(i + 1)}</span>
+            <a class="rz-lead__t" href={withBase(`/work/${w.id}/`)}><span class="draw">{w.data.title}</span></a>
+            <span class="mono rz-kind">{metaLine(w)}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- skills -->
+    <section class="rz-sec" aria-labelledby="rz-skills">
+      <div class="rz-sec__head">
+        <p class="mono rz-num">03</p>
+        <h2 class="display rz-title" id="rz-skills" data-rz-lines>Skills</h2>
+      </div>
+      <div class="rz-skills">
+        {skills.map((g) => (
+          <div class="rz-skillgroup">
+            <h3 class="mono rz-skillgroup__h">{g.group}</h3>
+            <ul class="rz-skilllist" data-rz-stagger>
+              {g.items.map((s) => (
+                <li class="rz-skill"><span class="rz-ico" set:html={icon(s.icon)} /><span>{s.label}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <!-- education -->
     <section class="rz-sec" aria-labelledby="rz-edu">
       <div class="rz-sec__head">
-        <p class="mono rz-num">02</p>
+        <p class="mono rz-num">04</p>
         <h2 class="display rz-title" id="rz-edu" data-rz-lines>Education</h2>
       </div>
       <div class="rz-edu">
@@ -128,30 +167,10 @@ const person = {
       </div>
     </section>
 
-    <!-- skills -->
-    <section class="rz-sec" aria-labelledby="rz-skills">
-      <div class="rz-sec__head">
-        <p class="mono rz-num">03</p>
-        <h2 class="display rz-title" id="rz-skills" data-rz-lines>Skills</h2>
-      </div>
-      <div class="rz-skills">
-        {skills.map((g) => (
-          <div class="rz-skillgroup">
-            <h3 class="mono rz-skillgroup__h">{g.group}</h3>
-            <ul class="rz-skilllist" data-rz-stagger>
-              {g.items.map((s) => (
-                <li class="rz-skill"><span class="rz-ico" set:html={icon(s.icon)} /><span>{s.label}</span></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <!-- leadership -->
     <section class="rz-sec" aria-labelledby="rz-lead">
       <div class="rz-sec__head">
-        <p class="mono rz-num">04</p>
+        <p class="mono rz-num">05</p>
         <h2 class="display rz-title" id="rz-lead" data-rz-lines>Leadership &amp; projects</h2>
       </div>
       <ol class="rz-leadlist" role="list" data-rz-stagger>
@@ -168,7 +187,7 @@ const person = {
     <!-- interests -->
     <section class="rz-sec rz-sec--last" aria-labelledby="rz-int">
       <div class="rz-sec__head">
-        <p class="mono rz-num">05</p>
+        <p class="mono rz-num">06</p>
         <h2 class="display rz-title" id="rz-int" data-rz-lines>Interests</h2>
       </div>
       <ul class="rz-interests" data-rz-stagger>

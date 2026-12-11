@@ -5,22 +5,6 @@ export const summary =
   'Copywriter and content writer who spends an unreasonable amount of time on three-word taglines. Spec work spans brand naming, B2B website copy and a social campaign for Whisper. Trained in the <em>Bangalore Mirror</em> newsroom, where deadlines came daily and every fact got checked. B.A. (Honours) Communicative English, Mount Carmel College.';
 export const experience = [
   {
-    role: 'Exhibition Sales Assistant',
-    kind: 'Freelance',
-    org: 'Homegrown brands, Bengaluru',
-    month: 'May',
-    year: '2025',
-    period: 'May 2025 – Present',
-    place: 'Bengaluru, Karnataka',
-    icon: 'Store',
-    points: [
-      'Promote products and communicate brand stories to customers through direct engagement.',
-      'Represent homegrown brands at major flea markets and exhibitions across Bengaluru.',
-      'Support sales activities and customer interactions in high-footfall event environments.',
-    ],
-    with: ['Namu Recommends', 'Sunday Soul Sante', 'A Hundred Hands', 'Go Swadeshi'],
-  },
-  {
     role: 'Journalism Intern',
     kind: 'Newsroom',
     org: 'Bangalore Mirror',
@@ -35,6 +19,22 @@ export const experience = [
       'Conducted interviews, edited copy, and supported editorial workflows to meet daily publication deadlines.',
     ],
     link: { href: '/work/doddakallasandra-roads/', label: 'Read her Bangalore Mirror report', byline: '“Civic Neglect Turns Doddakallasandra Roads Into Dangerous Traps During Rains”' },
+  },
+  {
+    role: 'Exhibition Sales Assistant',
+    kind: 'Freelance',
+    org: 'Homegrown brands, Bengaluru',
+    month: 'May',
+    year: '2025',
+    period: 'May 2025 – Present',
+    place: 'Bengaluru, Karnataka',
+    icon: 'Store',
+    points: [
+      'Promote products and communicate brand stories to customers through direct engagement.',
+      'Represent homegrown brands at major flea markets and exhibitions across Bengaluru.',
+      'Support sales activities and customer interactions in high-footfall event environments.',
+    ],
+    with: ['Namu Recommends', 'Sunday Soul Sante', 'A Hundred Hands', 'Go Swadeshi'],
   },
   {
     role: 'Part-Time Associate',
@@ -124,11 +124,8 @@ export const skills = [
 
 export const leadership = [
   { text: 'Reported and edited content for the college magazine, 2023–2024.', icon: 'Newspaper' },
-  { text: "Organized and exhibited artwork in <em>Draw Until You Disappear</em>.", icon: 'Frame' },
-  { text: 'Volunteered for CommE Live 2022, 2023 and 2024.', icon: 'HandHelping' },
   { text: 'Co-wrote and performed an original poetry piece at CommE Live 2023.', icon: 'Mic' },
   { text: 'Created a booklet on school nostalgia, built from collected stories.', icon: 'NotebookPen' },
-  { text: "Designed and conducted <em>Look Up</em>, a birdwatching workshop.", icon: 'Binoculars' },
 ];
 
 export const interests = [
