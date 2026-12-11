@@ -14,7 +14,7 @@
   "words": 1030,
   "readMinutes": 4,
   "featured": true,
-  "featuredOrder": 0,
+  "featuredOrder": 2,
   "order": 0,
   "externalUrl": null,
   "body": [
@@ -1447,7 +1447,7 @@
   "words": 2123,
   "readMinutes": 9,
   "featured": true,
-  "featuredOrder": 2,
+  "featuredOrder": 4,
   "order": 5,
   "externalUrl": null,
   "body": [
@@ -2929,7 +2929,7 @@
   "words": 2152,
   "readMinutes": 9,
   "featured": true,
-  "featuredOrder": 1,
+  "featuredOrder": 3,
   "order": 13,
   "externalUrl": null,
   "body": [
@@ -2998,7 +2998,7 @@
   "words": 400,
   "readMinutes": 2,
   "featured": true,
-  "featuredOrder": 5,
+  "featuredOrder": 7,
   "order": 14,
   "externalUrl": null,
   "body": [
@@ -3292,7 +3292,7 @@
   "words": 1382,
   "readMinutes": 6,
   "featured": true,
-  "featuredOrder": 4,
+  "featuredOrder": 6,
   "order": 18,
   "externalUrl": null,
   "body": [
@@ -3374,7 +3374,7 @@
   "words": 5530,
   "readMinutes": 24,
   "featured": true,
-  "featuredOrder": 3,
+  "featuredOrder": 5,
   "order": 20,
   "externalUrl": null,
   "body": [
@@ -3659,8 +3659,8 @@
   "words": 538,
   "readMinutes": 2,
   "featured": true,
-  "featuredOrder": 6,
-  "order": 21,
+  "featuredOrder": 0,
+  "order": -3,
   "externalUrl": null,
   "body": [
    {
@@ -3772,9 +3772,9 @@
   "firstLine": "Your roof is 40,000 sq ft of unpaid work.",
   "words": 435,
   "readMinutes": 2,
-  "featured": false,
-  "featuredOrder": -1,
-  "order": 22,
+  "featured": true,
+  "featuredOrder": 1,
+  "order": -2,
   "externalUrl": null,
   "body": [
    {
@@ -3878,7 +3878,7 @@
   "readMinutes": 1,
   "featured": false,
   "featuredOrder": -1,
-  "order": 23,
+  "order": -1,
   "externalUrl": null,
   "body": [
    {

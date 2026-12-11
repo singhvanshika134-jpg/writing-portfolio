@@ -21,7 +21,7 @@ export const BIO = {
   p1: 'Through four years of formal training in Creative Writing, I have developed my voice across both fiction and non-fiction. From short stories and play scripts to journalistic pieces and oral history, I have explored a variety of writing styles and formats.',
   p2: 'This portfolio brings together a selection of my work across different genres and formats, giving a sense of my writing, interests and approach to storytelling.',
   note: ['Creative writer', 'Based in Bengaluru', 'Former intern, <em>Bangalore Mirror</em>'],
-  available: 'Available for professional writing, journalism, editorial and scriptwriting opportunities.',
+  available: 'Available for copywriting, social media, journalism, editorial and scriptwriting opportunities.',
 };
 
 export async function allWork() {

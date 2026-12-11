@@ -22,7 +22,7 @@ const aboutJpg = await getImage({ src: aboutSrc, width: 960, format: 'jpg', qual
 const aboutSizes = '(max-width: 900px) 80vw, 30vw';
 
 const genres = [
-  'Short Fiction', 'Screenplays', 'Play Scripts', 'Podcast Scripts', 'Reportage',
+  'Copywriting', 'Social Campaigns', 'Short Fiction', 'Screenplays', 'Play Scripts', 'Podcast Scripts', 'Reportage',
   'Profiles', 'Interviews', 'Personal Essays', 'Oral History', '<i>Bangalore Mirror</i>',
 ];
 const emailChars = [...SITE.email];
@@ -180,7 +180,7 @@ const works = {
       <div class="work__head">
         <h2 class="display work__title" id="work-title">Selected work<sup>({pad(featured.length)})</sup></h2>
         <div class="work__intro">
-          <p>Short fiction, scripts, reportage, essays and an oral history. Six to begin with.</p>
+          <p>Copywriting, short fiction, scripts, reportage, essays and an oral history. Eight to begin with.</p>
           {all.length > 6 && <a class="mono" href={withBase('/work/')}><span class="draw">All work ({all.length}) →</span></a>}
         </div>
       </div>
