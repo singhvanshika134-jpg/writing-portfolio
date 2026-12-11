@@ -125,12 +125,10 @@ const works = {
       <div class="about__grid">
         <p class="mono about__label"><span>(About)</span></p>
         <div class="sr-only">
-          <p>{BIO.p1}</p>
-          <p>{BIO.p2}</p>
+          {BIO.body.map((t) => <p>{t}</p>)}
         </div>
         <div class="about__bio" data-inkin aria-hidden="true">
-          <p>{BIO.p1}</p>
-          <p>{BIO.p2}</p>
+          {BIO.body.map((t) => <p>{t}</p>)}
         </div>
       </div>
 
@@ -156,10 +154,10 @@ const works = {
           </div>
         </figure>
         <div class="about__aside">
-          <p class="mono about__note" data-reveal><span>Creative writer.</span> <span>Based in Bengaluru.</span> <span>Former intern, <em>Bangalore Mirror</em>.</span></p>
+          <p class="mono about__note" data-reveal>{BIO.note.map((n) => <><span>{n}.</span> </>)}</p>
           <ul class="stats" aria-label="In numbers">
             <li><span class="stats__n" data-count={all.length}>{all.length}</span><span class="mono stats__l">Pieces in this portfolio</span></li>
-            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, fiction to oral history</span></li>
+            <li><span class="stats__n" data-count={sections}>{sections}</span><span class="mono stats__l">Forms, copy to oral history</span></li>
           </ul>
         </div>
       </div>

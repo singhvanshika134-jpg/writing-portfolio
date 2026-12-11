@@ -2,7 +2,7 @@
 
 /** Two-line profile that opens the PDF resume, aimed at writing / editorial roles. */
 export const summary =
-  'Writer and Communicative English graduate with newsroom experience at <em>Bangalore Mirror</em>, reporting and fact-checking bylined local stories to daily deadlines. Portfolio of 24 pieces across copywriting campaigns, news, features, essays, oral history, scripts and fiction.';
+  'Copywriter and content writer who spends an unreasonable amount of time on three-word taglines. Spec work spans brand naming, B2B website copy and a social campaign for Whisper. Trained in the <em>Bangalore Mirror</em> newsroom, where deadlines came daily and every fact got checked. B.A. (Honours) Communicative English, Mount Carmel College.';
 export const experience = [
   {
     role: 'Exhibition Sales Assistant',

@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Vanshika Singh',
   title: 'Vanshika Singh · Writer',
   description:
-    'Vanshika Singh is a creative writer based in Bengaluru. Short stories, play scripts, journalism, essays and oral history. Former intern at Bangalore Mirror.',
+    'Vanshika Singh is a copywriter and content writer based in Bengaluru. Brand naming, website copy and social campaigns, plus journalism, essays and fiction. Former intern at Bangalore Mirror.',
   email: 'singhvanshika134@gmail.com',
   phone: '+91 92345 28859',
   phoneHref: 'tel:+919234528859',
@@ -15,12 +15,18 @@ export const SITE = {
   timezone: 'Asia/Kolkata',
 };
 
-/** Her bio, in her words (December 2026 revision). */
+/** Her bio, in her words (December 2026 revision: copywriting first). */
 export const BIO = {
-  lead: 'I am a writer',
-  p1: 'Through four years of formal training in Creative Writing, I have developed my voice across both fiction and non-fiction. From short stories and play scripts to journalistic pieces and oral history, I have explored a variety of writing styles and formats.',
-  p2: 'This portfolio brings together a selection of my work across different genres and formats, giving a sense of my writing, interests and approach to storytelling.',
-  note: ['Creative writer', 'Based in Bengaluru', 'Former intern, <em>Bangalore Mirror</em>'],
+  lead: 'I write things people actually read',
+  body: [
+    '(You got this far. Promising start.)',
+    'Copywriter. Content writer. Spends an unreasonable amount of time on three-word taglines.',
+    'I once told a factory its roof was slacking off. I named a bar after a radio request, so you can order a drink the way your parents ordered a song. And I gave Whisper a government ministry to fix every leak in India. It failed at all of them except one, and that was the brief.',
+    'I trained at Bangalore Mirror, where deadlines came daily and adjectives had to justify their existence. I still write like an editor is watching: check the facts, find the angle, cut the filler.',
+    'Before brands, I wrote screenplays, short stories, news reports and an ad for a box that slaps people. Different forms, same job: get someone to keep reading.',
+    'Got a brief? I’d love a go at it.',
+  ],
+  note: ['Copywriter', 'Bengaluru', 'Ex-newsroom', 'Still thinks in headlines'],
   available: 'Available for copywriting, social media, journalism, editorial and scriptwriting opportunities.',
 };
 
